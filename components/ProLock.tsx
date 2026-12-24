@@ -106,7 +106,7 @@ export default function ProLock(props: Props) {
         </div>
     )
 }
-ProLock.defaultProps = { slug: "take-apart", name: "Take Apart", line: "A 3D clock that comes apart as you scroll.", base: "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@e96841a05a23ae8eb2df03bf2156a55a6c98ef4d/previews/", buyUrl: "https://buy.polar.sh/polar_cl_A7qEnALMXEs9XH9p4RtTWUNmKooJLNPiLLrKj0glUZ0", proUrl: "/pricing", price: "$99", mode: "Card" }
+ProLock.defaultProps = { slug: "take-apart", name: "Take Apart", line: "A 3D clock that comes apart as you scroll.", base: "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@ede53b85b8eb761adb02d8d40c38155dd9f2d95f/previews/", buyUrl: "https://buy.polar.sh/polar_cl_A7qEnALMXEs9XH9p4RtTWUNmKooJLNPiLLrKj0glUZ0", proUrl: "/pricing", price: "$99", mode: "Card" }
 addPropertyControls(ProLock, {
     slug: { type: "string" as any, title: "Name in URL", defaultValue: "take-apart", description: "Slug of the part. The clip is base + slug + .mp4." } as any,
     name: { type: "string" as any, title: "Name", defaultValue: "Take Apart" } as any,
@@ -115,5 +115,5 @@ addPropertyControls(ProLock, {
     price: { type: "string" as any, title: "Price", defaultValue: "$99" } as any,
     buyUrl: { type: "string" as any, title: "Buy link", defaultValue: "https://buy.polar.sh/polar_cl_A7qEnALMXEs9XH9p4RtTWUNmKooJLNPiLLrKj0glUZ0", description: "Polar checkout link." } as any,
     proUrl: { type: "string" as any, title: "Pro page", defaultValue: "/pricing" } as any,
-    base: { type: "string" as any, title: "Clip folder", defaultValue: "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@e96841a05a23ae8eb2df03bf2156a55a6c98ef4d/previews/", description: "Folder address that holds the .mp4 and .jpg files." } as any,
+    base: { type: "string" as any, title: "Clip folder", defaultValue: "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@ede53b85b8eb761adb02d8d40c38155dd9f2d95f/previews/", description: "Folder address that holds the .mp4 and .jpg files." } as any,
 })
