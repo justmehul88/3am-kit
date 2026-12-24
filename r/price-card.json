@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "price-card",
+  "title": "Price Card",
+  "description": "A plan with four features and one clear action.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/price-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { c, card, small, Icon, label as labelStyle, button } from \"@/registry/3am/lib/kit\"\n\nexport interface PriceCardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"style\"> {\n  /** Name of the plan. */\n  name?: string\n  /** Who it is for, in one line. */\n  summary?: string\n  /** Price with its sign. */\n  price?: string\n  /** How it is paid, such as per month. */\n  billing?: string\n  /** What is included. */\n  features?: string[]\n  /** Text of the button. */\n  action?: string\n  /** Where the button leads. */\n  href?: string\n  /** Runs on click when there is no link. */\n  onAction?: () => void\n  /** Highlights the plan: lighter fill, stronger edge and a primary button. */\n  featured?: boolean\n  style?: React.CSSProperties\n}\n\nconst DEFAULT_FEATURES = [\"All 86 components\", \"The full website template\", \"One shared set of styles\", \"One payment for both\"]\n\n/** A plan with four features and one clear action. */\nexport function PriceCard({\n  name = \"Components + Template\",\n  summary = \"Both together, for less.\",\n  price = \"$89\",\n  billing = \"Paid once\",\n  features = DEFAULT_FEATURES,\n  action = \"Get both\",\n  href,\n  onAction,\n  featured = false,\n  style,\n  ...props\n}: PriceCardProps) {\n  const cta: React.CSSProperties = { ...button(featured ? \"main\" : \"quiet\"), width: \"100%\", height: 44, textDecoration: \"none\" }\n  return (\n    <div\n      style={{\n        ...card,\n        padding: 28,\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 28,\n        background: featured ? c.raised : c.surface,\n        borderColor: featured ? c.strong : c.line,\n        ...style,\n      }}\n      {...props}\n    >\n      <div style={{ display: \"grid\", gap: 8 }}>\n        <div style={{ fontSize: 20, lineHeight: \"1.3\", letterSpacing: \"-0.015em\" }}>{name}</div>\n        <div style={{ fontSize: 15, lineHeight: \"1.55\", color: c.soft }}>{summary}</div>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"flex-end\", gap: 10 }}>\n        <span style={{ fontSize: 48, lineHeight: 1, letterSpacing: \"-0.04em\", fontVariantNumeric: \"tabular-nums\" }}>{price}</span>\n        <span style={small}>{billing}</span>\n      </div>\n      {href ? (\n        <a href={href} className=\"kit-btn\" style={cta}>\n          {action}\n        </a>\n      ) : (\n        <button type=\"button\" className=\"kit-btn\" onClick={onAction} style={cta}>\n          {action}\n        </button>\n      )}\n      <ul style={{ listStyle: \"none\", margin: 0, padding: 0, display: \"grid\", gap: 12 }}>\n        {features.map((f) => (\n          <li key={f} style={{ display: \"flex\", alignItems: \"center\", gap: 10, ...labelStyle, color: c.soft }}>\n            <span style={{ color: c.arc, display: \"grid\" }}>\n              <Icon name=\"check\" />\n            </span>\n            {f}\n          </li>\n        ))}\n      </ul>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

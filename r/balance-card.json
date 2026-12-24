@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "balance-card",
+  "title": "Balance Card",
+  "description": "One balance with its recent path.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/balance-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { series, path, card, between, c, bare, Icon, num } from \"@/registry/3am/lib/kit\"\n\nexport interface BalanceCardProps {\n  /** Name of the account. */\n  label?: string\n  /** Amount shown. */\n  amount?: string\n  /** Change over the period, with its sign. */\n  change?: string\n  /** Any number. Changes the sample line. */\n  seed?: number\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * One balance with its recent path.\n *\n * Keyboard and screen readers: The hide button says whether the amount is hidden.\n *\n * When not to use it: Hiding the amount only covers it on screen. It is not a security feature.\n *\n * @example\n * <BalanceCard\n *   label=\"Savings\"\n *   amount=\"$12,480.60\"\n *   change=\"+$320 this month\"\n *   seed={21}\n * />\n */\nexport function BalanceCard({\n  label = \"Savings\",\n  amount = \"$12,480.60\",\n  change = \"+$320 this month\",\n  seed = 21,\n  style,\n}: BalanceCardProps) {\n  const [hide, setHide] = React.useState(false)\n  const s = React.useMemo(() => series(seed, 40, 50, 9), [seed])\n  const d = path(s, 400, 90, 8)\n  return (\n    <div style={{ ...style, ...card, paddingTop: 20 }}>\n      <div style={{ padding: \"0 20px\" }}>\n        <div style={{ ...between, color: c.soft }}>\n          {label}\n          <button\n            className=\"kit-btn\"\n            type=\"button\"\n            aria-label={hide ? \"Show balance\" : \"Hide balance\"}\n            aria-pressed={hide}\n            onClick={() => setHide(!hide)}\n            style={{ ...bare, width: 32, height: 32, display: \"grid\", placeItems: \"center\", color: hide ? c.arc : c.dim }}\n          >\n            <Icon name=\"eye\" />\n          </button>\n        </div>\n        <div\n          style={{\n            ...num,\n            fontSize: 38,\n            lineHeight: \"1.2em\",\n            fontWeight: 400,\n            letterSpacing: \"-0.04em\",\n            filter: hide ? \"blur(12px)\" : \"none\",\n            transition: \"filter .25s\",\n          }}\n          aria-hidden={hide}\n        >\n          {amount}\n        </div>\n        <div style={{ marginTop: 4, color: change.startsWith(\"-\") ? c.bad : c.good }}>{change}</div>\n      </div>\n      <svg\n        aria-hidden\n        viewBox=\"0 0 400 90\"\n        preserveAspectRatio=\"none\"\n        style={{ display: \"block\", width: \"100%\", height: 90, marginTop: 14 }}\n      >\n        <path d={d + \" L400 90 L0 90 Z\"} fill={c.arc} opacity={0.12} />\n        <path d={d} fill=\"none\" stroke={c.arc} strokeWidth={2} vectorEffect=\"non-scaling-stroke\" />\n      </svg>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

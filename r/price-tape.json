@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "price-tape",
+  "title": "Price Tape",
+  "description": "Prices passing in one thin row.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/price-tape.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useStill, row, c, num, card } from \"@/registry/3am/lib/kit\"\n\nexport interface PriceTapeProps {\n  /** Time for one full pass. */\n  seconds?: number\n  /** Names, prices and changes. */\n  items?: Array<{ name: string; value: string; change: number }>\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\nconst DEFAULT_PRICE_TAPE_ITEMS: NonNullable<PriceTapeProps[\"items\"]> = [\n  { name: \"Oats\", value: \"3.82\", change: 1.1 },\n  { name: \"Silver\", value: \"31.04\", change: -0.6 },\n  { name: \"Timber\", value: \"562.00\", change: 2.3 },\n  { name: \"Sugar\", value: \"0.21\", change: 0.4 },\n  { name: \"Nickel\", value: \"15.90\", change: -1.8 },\n  { name: \"Honey\", value: \"7.45\", change: 0.9 },\n]\n\n/**\n * Prices passing in one thin row.\n *\n * Keyboard and screen readers: Stops for reduced motion. Rises and falls have a sign, not only a color.\n *\n * When not to use it: Skip it for information people must catch. Moving text is easy to miss.\n *\n * @example\n * <PriceTape\n *   seconds={28}\n *   items={[\n *     { name: \"Oats\", value: \"3.82\", change: 1.1 },\n *     { name: \"Silver\", value: \"31.04\", change: -0.6 },\n *   ]}\n * />\n */\nexport function PriceTape({ items = DEFAULT_PRICE_TAPE_ITEMS, seconds = 28, style }: PriceTapeProps) {\n  const still = useStill()\n  const [pause, setPause] = React.useState(false)\n  const set = (hidden: boolean) => (\n    <div aria-hidden={hidden} style={{ display: \"flex\", flex: \"none\" }}>\n      {items.map((i: any, k: number) => (\n        <span key={k} style={{ ...row, height: 48, padding: \"0 20px\", borderRight: \"1px solid \" + c.line, whiteSpace: \"nowrap\" }}>\n          <span style={{ color: c.soft }}>{i.name}</span>\n          <span style={num}>{i.value}</span>\n          <span style={{ ...num, color: i.change < 0 ? c.bad : c.good }}>\n            {i.change < 0 ? \"\" : \"+\"}\n            {i.change}%\n          </span>\n        </span>\n      ))}\n    </div>\n  )\n  return (\n    <div\n      onPointerEnter={() => setPause(true)}\n      onPointerLeave={() => setPause(false)}\n      style={{ ...style, ...card, borderRadius: 0 }}\n    >\n      <style>{\"@keyframes kit-tape{to{transform:translateX(-50%)}}\"}</style>\n      <div\n        style={{\n          display: \"flex\",\n          width: \"max-content\",\n          animation: still ? \"none\" : \"kit-tape \" + seconds + \"s linear infinite\",\n          animationPlayState: pause ? \"paused\" : \"running\",\n        }}\n      >\n        {set(false)}\n        {set(true)}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

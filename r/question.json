@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "question",
+  "title": "Question",
+  "description": "An answer that opens in place.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/question.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { c, type, bare, Icon } from \"@/registry/3am/lib/kit\"\n\nexport interface QuestionProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"style\"> {\n  /** Text that is always visible. */\n  question?: string\n  /** Text that opens. */\n  answer?: string\n  /** Opens or closes it from your own code. */\n  open?: boolean\n  /** Whether it is open at the start. */\n  defaultOpen?: boolean\n  /** Runs with true or false when it opens or closes. */\n  onOpenChange?: (open: boolean) => void\n  style?: React.CSSProperties\n}\n\n/** An answer that opens in place. */\nexport function Question({\n  question = \"Which one should I get?\",\n  answer = \"Get the components if you already have a site. Get the template if you want a finished one. Get both if you want to start fast and keep adding.\",\n  open,\n  defaultOpen = true,\n  onOpenChange,\n  style,\n  ...props\n}: QuestionProps) {\n  const [inner, setInner] = React.useState(defaultOpen)\n  const isOpen = open ?? inner\n  const id = React.useId()\n  const toggle = () => {\n    if (open === undefined) setInner(!isOpen)\n    onOpenChange?.(!isOpen)\n  }\n  return (\n    <div\n      style={{ ...type, width: \"100%\", padding: \"20px 0\", borderBottom: \"1px solid \" + c.line, color: c.text, ...style }}\n      {...props}\n    >\n      <button\n        type=\"button\"\n        aria-expanded={isOpen}\n        aria-controls={id}\n        onClick={toggle}\n        className=\"kit-btn\"\n        style={{\n          ...bare,\n          width: \"100%\",\n          display: \"flex\",\n          alignItems: \"center\",\n          gap: 20,\n          fontSize: 20,\n          lineHeight: \"1.3\",\n          letterSpacing: \"-0.015em\",\n        }}\n      >\n        <span style={{ flex: 1 }}>{question}</span>\n        <span style={{ flex: \"none\", color: c.dim, display: \"grid\" }}>\n          <Icon name={isOpen ? \"minus\" : \"plus\"} size={20} />\n        </span>\n      </button>\n      <div\n        id={id}\n        role=\"region\"\n        className=\"kit-collapse\"\n        style={{\n          display: \"grid\",\n          gridTemplateRows: isOpen ? \"1fr\" : \"0fr\",\n          transition: \"grid-template-rows .16s cubic-bezier(.2,.8,.2,1)\",\n        }}\n      >\n        <div style={{ overflow: \"hidden\" }}>\n          <p style={{ margin: 0, padding: \"10px 60px 0 0\", fontSize: 15, lineHeight: \"1.55\", color: c.soft }}>{answer}</p>\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

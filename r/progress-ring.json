@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-ring",
+  "title": "Progress Ring",
+  "description": "A ring of 48 small marks.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/progress-ring.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useInView, animate } from \"framer-motion\"\nimport { useStill, type, c, num, small } from \"@/registry/3am/lib/kit\"\n\nfunction useGrow(value: number) {\n  const still = useStill()\n  const ref = React.useRef<HTMLDivElement>(null)\n  const inView = useInView(ref, { once: true, amount: 0.5 })\n  const [v, setV] = React.useState(value)\n  React.useEffect(() => {\n    if (still) {\n      setV(value)\n      return\n    }\n    if (!inView) {\n      setV(0)\n      return\n    }\n    const a = animate(0, value, { duration: 1.2, ease: [0.2, 0.8, 0.2, 1], onUpdate: setV })\n    return () => a.stop()\n  }, [still, inView, value])\n  return [ref, v] as const\n}\n\nexport interface ProgressRingProps {\n  /** How much is done, in percent. */\n  value?: number\n  /** Width in pixels. */\n  size?: number\n  /** What is being measured. */\n  label?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A ring of 48 small marks.\n *\n * Keyboard and screen readers: Announced as progress with your label and the percent.\n *\n * When not to use it: Skip it under 48 pixels. The number no longer fits.\n *\n * @example\n * <ProgressRing\n *   value={72}\n *   size={148}\n *   label=\"Complete\"\n * />\n */\nexport function ProgressRing({ value = 72, size = 148, label = \"Complete\", style }: ProgressRingProps) {\n  const [ref, v] = useGrow(value)\n  const n = 48\n  return (\n    <div\n      ref={ref}\n      role=\"progressbar\"\n      aria-label={label}\n      aria-valuenow={value}\n      aria-valuemin={0}\n      aria-valuemax={100}\n      style={{ ...style, ...type, width: size, height: size, position: \"relative\", color: c.text }}\n    >\n      <svg aria-hidden viewBox=\"0 0 100 100\" style={{ display: \"block\", width: \"100%\", height: \"100%\" }}>\n        {Array.from({ length: n }, (_, i) => (\n          <line\n            key={i}\n            x1={50}\n            x2={50}\n            y1={3}\n            y2={13}\n            transform={\"rotate(\" + (i * 360) / n + \" 50 50)\"}\n            stroke={(i + 0.5) / n <= v / 100 ? (value >= 100 ? c.good : c.arc) : c.control}\n            strokeWidth={2.6}\n            strokeLinecap=\"round\"\n          />\n        ))}\n      </svg>\n      <span\n        style={{\n          position: \"absolute\",\n          inset: 0,\n          display: \"flex\",\n          flexDirection: \"column\",\n          alignItems: \"center\",\n          justifyContent: \"center\",\n        }}\n      >\n        <span style={{ ...num, fontSize: size * 0.22, lineHeight: 1.1, fontWeight: 400, letterSpacing: \"-0.04em\" }}>\n          {Math.round(v)}%\n        </span>\n        {size >= 110 && <span style={small}>{label}</span>}\n      </span>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

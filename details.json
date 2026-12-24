@@ -1,0 +1,3573 @@
+{
+ "scramble-label": {
+  "n": "ScrambleLabel",
+  "p": [
+   [
+    "text",
+    "Text",
+    "The label. It settles letter by letter.",
+    "Writing partitions"
+   ],
+   [
+    "duration",
+    "0.1 to 3 s",
+    "Seconds until every letter is settled.",
+    "0.4"
+   ],
+   [
+    "uppercase",
+    "On or off",
+    "Shows the label in capitals.",
+    "On"
+   ],
+   [
+    "hoverReplay",
+    "On or off",
+    "Plays again when the pointer is over it.",
+    "On"
+   ],
+   [
+    "color",
+    "Color",
+    "Text color.",
+    ""
+   ],
+   [
+    "font",
+    "Font",
+    "Typeface and size.",
+    ""
+   ]
+  ],
+  "u": "import { ScrambleLabel } from \"@/components/ui/scramble-label\"\n\n<ScrambleLabel\n  text=\"Writing partitions\"\n  duration={0.4}\n/>",
+  "a": "Screen readers get the finished text only, never the scrambled letters.",
+  "v": "Skip it for full sentences. It suits one to three words.",
+  "l": [],
+  "r": [
+   [
+    "typed-line",
+    "Typed Line"
+   ],
+   [
+    "split-headline",
+    "Split Headline"
+   ],
+   [
+    "letter-depth",
+    "Letter Depth"
+   ]
+  ]
+ },
+ "typed-line": {
+  "n": "TypedLine",
+  "p": [
+   [
+    "text",
+    "Text",
+    "The line that types itself.",
+    "Ship the backfill before Friday."
+   ],
+   [
+    "speed",
+    "8 to 120 ms",
+    "Milliseconds per character.",
+    "18"
+   ],
+   [
+    "caret",
+    "On or off",
+    "Shows the blinking caret.",
+    "On"
+   ],
+   [
+    "color",
+    "Color",
+    "Text color.",
+    ""
+   ],
+   [
+    "caretColor",
+    "Color",
+    "Color of the caret.",
+    ""
+   ],
+   [
+    "font",
+    "Font",
+    "Typeface and size.",
+    ""
+   ]
+  ],
+  "u": "import { TypedLine } from \"@/components/ui/typed-line\"\n\n<TypedLine\n  text=\"Ship the backfill before Friday.\"\n  speed={18}\n/>",
+  "a": "Screen readers get the whole line at once.",
+  "v": "Skip it for text people want to read right away.",
+  "l": [],
+  "r": [
+   [
+    "scramble-label",
+    "Scramble Label"
+   ],
+   [
+    "split-headline",
+    "Split Headline"
+   ],
+   [
+    "terminal",
+    "Terminal"
+   ]
+  ]
+ },
+ "tick-meter": {
+  "n": "TickMeter",
+  "p": [
+   [
+    "label",
+    "Text",
+    "What is being measured.",
+    "Exports"
+   ],
+   [
+    "value",
+    "0 to 100000",
+    "Current value.",
+    "34"
+   ],
+   [
+    "max",
+    "1 to 100000",
+    "Highest value.",
+    "50"
+   ],
+   [
+    "unit",
+    "Text",
+    "Word after the numbers.",
+    ""
+   ],
+   [
+    "ticks",
+    "8 to 80",
+    "Number of small bars.",
+    "40"
+   ],
+   [
+    "warnAt",
+    "1 to 101%",
+    "Percent at which it turns to the warning color.",
+    "90"
+   ],
+   [
+    "font",
+    "Font",
+    "Typeface and size.",
+    ""
+   ],
+   [
+    "text",
+    "Color",
+    "Color of the numbers.",
+    ""
+   ],
+   [
+    "muted",
+    "Color",
+    "Color of the label.",
+    ""
+   ],
+   [
+    "track",
+    "Color",
+    "Color of empty bars.",
+    ""
+   ],
+   [
+    "accent",
+    "Color",
+    "Color of filled bars.",
+    ""
+   ],
+   [
+    "warning",
+    "Color",
+    "Color after the warning point.",
+    ""
+   ]
+  ],
+  "u": "import { TickMeter } from \"@/components/ui/tick-meter\"\n\n<TickMeter\n  label=\"Exports\"\n  value={34}\n  max={50}\n  ticks={40}\n/>",
+  "a": "Announced as a meter with your label and the value.",
+  "v": "Skip it for values that change every second. The count-up never settles.",
+  "l": [],
+  "r": [
+   [
+    "progress-line",
+    "Progress Line"
+   ],
+   [
+    "context-ring",
+    "Context Ring"
+   ],
+   [
+    "progress-dial",
+    "Progress Dial"
+   ]
+  ]
+ },
+ "terminal": {
+  "n": "Terminal",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Text in the title bar.",
+    "relay — build"
+   ],
+   [
+    "prompt",
+    "Text",
+    "Sign in front of each command.",
+    "›"
+   ],
+   [
+    "lines",
+    "List: kind, text",
+    "Commands and their output, in order.",
+    "6 items"
+   ],
+   [
+    "speed",
+    "5 to 80",
+    "Characters per second.",
+    "28"
+   ],
+   [
+    "font",
+    "Font",
+    "Typeface and size.",
+    ""
+   ],
+   [
+    "background",
+    "Color",
+    "Color behind the text.",
+    ""
+   ],
+   [
+    "line",
+    "Color",
+    "Color of the borders.",
+    ""
+   ],
+   [
+    "text",
+    "Color",
+    "Main text color.",
+    ""
+   ],
+   [
+    "muted",
+    "Color",
+    "Color of normal output.",
+    ""
+   ],
+   [
+    "accent",
+    "Color",
+    "Color of the prompt sign.",
+    ""
+   ],
+   [
+    "success",
+    "Color",
+    "Color of good results.",
+    ""
+   ]
+  ],
+  "u": "import { Terminal } from \"@/components/ui/terminal\"\n\n<Terminal\n  title=\"relay — build\"\n  prompt=\"›\"\n  speed={28}\n/>",
+  "a": "The text is real text that can be selected.",
+  "v": "It only plays lines back. Nobody can type into it.",
+  "l": [],
+  "r": [
+   [
+    "live-screen",
+    "Live Screen"
+   ],
+   [
+    "change-review",
+    "Change Review"
+   ],
+   [
+    "typed-line",
+    "Typed Line"
+   ]
+  ]
+ },
+ "command-menu": {
+  "n": "CommandMenu",
+  "p": [
+   [
+    "placeholder",
+    "Text",
+    "Hint inside the search field.",
+    "Find a command"
+   ],
+   [
+    "emptyText",
+    "Text",
+    "Shown when nothing matches.",
+    "Nothing matches. Try a shorter word."
+   ],
+   [
+    "items",
+    "List: label, group, keys",
+    "Commands, with a group and the keys that run them.",
+    "4 items"
+   ],
+   [
+    "font",
+    "Font",
+    "Typeface of the menu.",
+    ""
+   ],
+   [
+    "background",
+    "Color",
+    "Color behind the menu.",
+    ""
+   ],
+   [
+    "active",
+    "Color",
+    "Color of the row in focus.",
+    ""
+   ],
+   [
+    "line",
+    "Color",
+    "Color of the borders.",
+    ""
+   ],
+   [
+    "text",
+    "Color",
+    "Main text color.",
+    ""
+   ],
+   [
+    "muted",
+    "Color",
+    "Color of groups and hints.",
+    ""
+   ],
+   [
+    "onPick",
+    "Action",
+    "Runs when someone chooses a command.",
+    ""
+   ]
+  ],
+  "u": "import { CommandMenu } from \"@/components/ui/command-menu\"\n\n<CommandMenu\n  placeholder=\"Find a command\"\n  emptyText=\"Nothing matches. Try a shorter word.\"\n/>",
+  "a": "Works like a standard search list: arrow keys move, Enter chooses, and the row in focus is announced.",
+  "v": "Skip it as the only way to reach something. Not everyone knows a command menu is there.",
+  "l": [],
+  "r": [
+   [
+    "file-tree",
+    "File Tree"
+   ],
+   [
+    "settings-menu",
+    "Settings Menu"
+   ],
+   [
+    "workspace-switcher",
+    "Workspace Switcher"
+   ]
+  ]
+ },
+ "loader": {
+  "n": "Loader",
+  "p": [
+   [
+    "kind",
+    "Relay, Latch, Tumble, Squares",
+    "Which of the four movements to show.",
+    "Relay"
+   ],
+   [
+    "size",
+    "16 to 160",
+    "Size in pixels.",
+    "48"
+   ],
+   [
+    "duration",
+    "0.4 to 5 s",
+    "Seconds for one full loop.",
+    "1.2"
+   ],
+   [
+    "color",
+    "Color",
+    "Color of the moving parts.",
+    ""
+   ],
+   [
+    "track",
+    "Color",
+    "Color of the resting parts.",
+    ""
+   ],
+   [
+    "label",
+    "Text",
+    "What screen readers hear.",
+    "Loading"
+   ]
+  ],
+  "u": "import { Loader } from \"@/components/ui/loader\"\n\n<Loader\n  kind=\"squares\"\n  size={48}\n  duration={0.8}\n  label=\"Loading\"\n/>",
+  "a": "Announced as a status with your label.",
+  "v": "Skip it when you know how much is done. Use Progress Line.",
+  "l": [],
+  "r": [
+   [
+    "ascii-loader",
+    "ASCII Loader"
+   ],
+   [
+    "dot-grid",
+    "Dot Grid"
+   ],
+   [
+    "progress-line",
+    "Progress Line"
+   ]
+  ]
+ },
+ "branch-story": {
+  "n": "BranchStory",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the story.",
+    "Fix slow search"
+   ],
+   [
+    "pace",
+    "0.3 to 5 s",
+    "Seconds for each step.",
+    "1.1"
+   ],
+   [
+    "steps",
+    "List: label, note",
+    "What happened, in order.",
+    "5 items"
+   ]
+  ],
+  "u": "import { BranchStory } from \"@/components/ui/branch-story\"\n\n<BranchStory\n  title=\"Fix slow search\"\n  pace={1.1}\n  steps={[\n    { label: \"Report opened\", note: \"Search takes four seconds\" },\n    { label: \"Branch started\", note: \"search-index\" },\n  ]}\n/>",
+  "a": "Steps are plain text in order, and the button starts it again.",
+  "v": "Skip it for more than about six steps. Pinned Story gives each one room.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "pinned-story",
+    "Pinned Story"
+   ],
+   [
+    "route-line",
+    "Route Line"
+   ],
+   [
+    "agent-run",
+    "Agent Run"
+   ]
+  ]
+ },
+ "image-maker": {
+  "n": "ImageMaker",
+  "p": [
+   [
+    "prompt",
+    "Text",
+    "What the picture was asked to be.",
+    "A lake at first light"
+   ],
+   [
+    "image",
+    "Image",
+    "Picture shown at the end. Leave empty for the drawn sample.",
+    ""
+   ],
+   [
+    "seconds",
+    "1 to 20",
+    "How long the making takes in the demo.",
+    "4"
+   ]
+  ],
+  "u": "import { ImageMaker } from \"@/components/ui/image-maker\"\n\n<ImageMaker\n  prompt=\"A lake at first light\"\n  seconds={4}\n/>",
+  "a": "The picture is described by its prompt.",
+  "v": "It does not make images. It shows the wait and the result, so connect your own image service.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "stream-answer",
+    "Stream Answer"
+   ],
+   [
+    "pixel-dissolve",
+    "Pixel Dissolve"
+   ],
+   [
+    "ascii-loader",
+    "ASCII Loader"
+   ]
+  ]
+ },
+ "reveal-card": {
+  "n": "RevealCard",
+  "p": [
+   [
+    "prompt",
+    "Text",
+    "Text on the closed side.",
+    "Something is behind here"
+   ],
+   [
+    "prize",
+    "Text",
+    "What is inside.",
+    "20% off"
+   ],
+   [
+    "note",
+    "Text",
+    "Small line under the prize.",
+    "Your next order"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the button.",
+    "Open it"
+   ]
+  ],
+  "u": "import { RevealCard } from \"@/components/ui/reveal-card\"\n\n<RevealCard\n  prompt=\"Something is behind here\"\n  prize=\"20% off\"\n  note=\"Your next order\"\n  action=\"Open it\"\n/>",
+  "a": "Works with one button, and the result is announced.",
+  "v": "Skip it for anything people paid for. Do not make them play to get it.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "toss-deck",
+    "Toss Deck"
+   ],
+   [
+    "grow-card",
+    "Grow Card"
+   ],
+   [
+    "slide-to-confirm",
+    "Slide to Confirm"
+   ]
+  ]
+ },
+ "slide-to-confirm": {
+  "n": "SlideToConfirm",
+  "p": [
+   [
+    "amount",
+    "Text",
+    "Amount to send.",
+    "$84.00"
+   ],
+   [
+    "person",
+    "Text",
+    "Who gets it.",
+    "Marta Lind"
+   ],
+   [
+    "reason",
+    "Text",
+    "What it is for.",
+    "Train tickets"
+   ],
+   [
+    "label",
+    "Text",
+    "Text on the track.",
+    "Slide to send"
+   ],
+   [
+    "onConfirm",
+    "Action",
+    "Runs when the handle reaches the end.",
+    ""
+   ]
+  ],
+  "u": "import { SlideToConfirm } from \"@/components/ui/slide-to-confirm\"\n\n<SlideToConfirm\n  amount=\"$84.00\"\n  person=\"Marta Lind\"\n  reason=\"Train tickets\"\n  label=\"Slide to send\"\n/>",
+  "a": "Dragging is not required. Focus the handle and press Enter to confirm.",
+  "v": "Skip it for small, safe actions. The effort should match the risk.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "approval-card",
+    "Approval Card"
+   ],
+   [
+    "status-button",
+    "Status Button"
+   ],
+   [
+    "order-ticket",
+    "Order Ticket"
+   ]
+  ]
+ },
+ "voice-note": {
+  "n": "VoiceNote",
+  "p": [
+   [
+    "hint",
+    "Text",
+    "Text before recording starts.",
+    "Say what you need"
+   ]
+  ],
+  "u": "import { VoiceNote } from \"@/components/ui/voice-note\"\n\n<VoiceNote\n  hint=\"Say what you need\"\n/>",
+  "a": "Both buttons have names that change with the state.",
+  "v": "It is a demo of the screens. It does not record or send sound.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "voice-wave",
+    "Voice Wave"
+   ],
+   [
+    "assistant-thread",
+    "Assistant Thread"
+   ],
+   [
+    "prompt-field",
+    "Prompt Field"
+   ]
+  ]
+ },
+ "assistant-thread": {
+  "n": "AssistantThread",
+  "p": [
+   [
+    "messages",
+    "List: from, text",
+    "The conversation so far.",
+    "4 items"
+   ],
+   [
+    "work",
+    "Text",
+    "What the assistant says it is doing while it thinks.",
+    "signups-may.csv"
+   ],
+   [
+    "reply",
+    "Text",
+    "Answer to the next message in the demo.",
+    "I have added that to the draft. Nothing is…"
+   ],
+   [
+    "placeholder",
+    "Text",
+    "Hint inside the message field.",
+    "Ask a follow-up"
+   ]
+  ],
+  "u": "import { AssistantThread } from \"@/components/ui/assistant-thread\"\n\n<AssistantThread\n  messages={[\n    { from: \"you\", text: \"Why did sign-ups drop on Tuesday?\" },\n    { from: \"assistant\", text: \"The confirmation email was delayed for about three hours. People signed up, but most did not come back to confirm.\" },\n  ]}\n  placeholder=\"Ask a follow-up\"\n/>",
+  "a": "New messages are announced politely, and the thinking part opens with a button.",
+  "v": "It plays a sample reply. Connect your own AI service for real answers.",
+  "l": [],
+  "r": [
+   [
+    "stream-answer",
+    "Stream Answer"
+   ],
+   [
+    "prompt-field",
+    "Prompt Field"
+   ],
+   [
+    "agent-run",
+    "Agent Run"
+   ]
+  ]
+ },
+ "change-review": {
+  "n": "ChangeReview",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the files.",
+    "Round prices to cents"
+   ],
+   [
+    "files",
+    "List: name, added, removed, before, after",
+    "Files with the lines before and after.",
+    "3 items"
+   ],
+   [
+    "font",
+    "Font",
+    "Typeface of the code.",
+    ""
+   ]
+  ],
+  "u": "import { ChangeReview } from \"@/components/ui/change-review\"\n\n<ChangeReview\n  title=\"Round prices to cents\"\n  files={[\n    { name: \"cart/total.ts\", added: 6, removed: 2, before: \"return items.sum(price)\", after: \"return toCents(items.sum(price))\" },\n    { name: \"cart/receipt.tsx\", added: 3, removed: 3, before: \"<Total>{total }</Total>\", after: \"<Total>{format(total) }</Total>\" },\n  ]}\n/>",
+  "a": "Each file opens with a button that says whether it is open. Added and removed lines have a sign, not only a color.",
+  "v": "Skip it for very long files. It shows short excerpts well.",
+  "l": [],
+  "r": [
+   [
+    "terminal",
+    "Terminal"
+   ],
+   [
+    "file-tree",
+    "File Tree"
+   ],
+   [
+    "approval-card",
+    "Approval Card"
+   ]
+  ]
+ },
+ "convert-card": {
+  "n": "ConvertCard",
+  "p": [
+   [
+    "from",
+    "Text",
+    "First currency or unit.",
+    "EUR"
+   ],
+   [
+    "to",
+    "Text",
+    "Second currency or unit.",
+    "JPY"
+   ],
+   [
+    "rate",
+    "0.0001 to 100000",
+    "How much one of the first is worth in the second.",
+    "162.4"
+   ],
+   [
+    "amount",
+    "0 to 1000000",
+    "Amount filled in at the start.",
+    "250"
+   ],
+   [
+    "fee",
+    "0 to 20%",
+    "Fee in percent.",
+    "0.4"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the main button.",
+    "Convert"
+   ]
+  ],
+  "u": "import { ConvertCard } from \"@/components/ui/convert-card\"\n\n<ConvertCard\n  from=\"EUR\"\n  to=\"JPY\"\n  rate={162.4}\n  amount={250}\n/>",
+  "a": "The amount has a label, and the swap button has a name.",
+  "v": "The rate is the one you type in. Load a live rate before real use.",
+  "l": [],
+  "r": [
+   [
+    "rate-curve",
+    "Rate Curve"
+   ],
+   [
+    "order-ticket",
+    "Order Ticket"
+   ],
+   [
+    "balance-card",
+    "Balance Card"
+   ]
+  ]
+ },
+ "price-chart": {
+  "n": "PriceChart",
+  "p": [
+   [
+    "name",
+    "Text",
+    "What the chart is about.",
+    "Coffee, Arabica"
+   ],
+   [
+    "unit",
+    "Text",
+    "Sign in front of the price.",
+    "USD per kg"
+   ],
+   [
+    "seed",
+    "1 to 999",
+    "Any number. Changes the sample shape.",
+    "12"
+   ],
+   [
+    "start",
+    "0.1 to 100000",
+    "Price at the start.",
+    "6.4"
+   ]
+  ],
+  "u": "import { PriceChart } from \"@/components/ui/price-chart\"\n\n<PriceChart\n  name=\"Coffee, Arabica\"\n  unit=\"USD per kg\"\n  seed={12}\n  start={6.4}\n/>",
+  "a": "Read out as one picture with a name. Range buttons say which one is on.",
+  "v": "Prices are made from the seed. Never show them as real.",
+  "l": [],
+  "r": [
+   [
+    "asset-summary",
+    "Asset Summary"
+   ],
+   [
+    "depth-chart",
+    "Depth Chart"
+   ],
+   [
+    "rate-history",
+    "Rate History"
+   ]
+  ]
+ },
+ "bid-ladder": {
+  "n": "BidLadder",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the ladder.",
+    "Open orders"
+   ],
+   [
+    "middle",
+    "0 to 100000",
+    "Price in the center.",
+    "18.42"
+   ],
+   [
+    "step",
+    "0.01 to 100",
+    "Difference between two rows.",
+    "0.02"
+   ],
+   [
+    "depth",
+    "3 to 14",
+    "Rows on each side.",
+    "7"
+   ],
+   [
+    "seed",
+    "1 to 999",
+    "Any number. Changes the sample amounts.",
+    "5"
+   ]
+  ],
+  "u": "import { BidLadder } from \"@/components/ui/bid-ladder\"\n\n<BidLadder\n  title=\"Open orders\"\n  middle={18.42}\n  step={0.02}\n  depth={7}\n/>",
+  "a": "Every price and amount is text, so the bars are extra.",
+  "v": "Skip it on very small cards. It needs room for its rows.",
+  "l": [],
+  "r": [
+   [
+    "depth-chart",
+    "Depth Chart"
+   ],
+   [
+    "order-ticket",
+    "Order Ticket"
+   ],
+   [
+    "price-chart",
+    "Price Chart"
+   ]
+  ]
+ },
+ "watchlist": {
+  "n": "Watchlist",
+  "p": [
+   [
+    "placeholder",
+    "Text",
+    "Hint inside the filter field.",
+    "Find a price"
+   ],
+   [
+    "items",
+    "List: name, price, change",
+    "Names, prices and changes.",
+    "5 items"
+   ]
+  ],
+  "u": "import { Watchlist } from \"@/components/ui/watchlist\"\n\n<Watchlist\n  placeholder=\"Find a price\"\n  items={[\n    { name: \"Copper\", price: 9.12, change: 1.8 },\n    { name: \"Wheat\", price: 214.5, change: -0.7 },\n  ]}\n/>",
+  "a": "The filter has a label, and the name of each star says what it will do.",
+  "v": "Skip it for fewer than four rows. The filter has nothing to do.",
+  "l": [],
+  "r": [
+   [
+    "price-tape",
+    "Price Tape"
+   ],
+   [
+    "rank-list",
+    "Rank List"
+   ],
+   [
+    "asset-summary",
+    "Asset Summary"
+   ]
+  ]
+ },
+ "sector-map": {
+  "n": "SectorMap",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the map.",
+    "Where money moved today"
+   ],
+   [
+    "items",
+    "List: name, size, change",
+    "Groups, their size and their change.",
+    "8 items"
+   ]
+  ],
+  "u": "import { SectorMap } from \"@/components/ui/sector-map\"\n\n<SectorMap\n  title=\"Where money moved today\"\n  items={[\n    { name: \"Energy\", size: 28, change: 2.6 },\n    { name: \"Transport\", size: 22, change: -1.4 },\n  ]}\n/>",
+  "a": "Every tile is a button with its name and change as text.",
+  "v": "Skip it when sizes are almost equal. Rank List compares them better.",
+  "l": [],
+  "r": [
+   [
+    "rank-list",
+    "Rank List"
+   ],
+   [
+    "backing-mix",
+    "Backing Mix"
+   ],
+   [
+    "hour-city",
+    "Hour City"
+   ]
+  ]
+ },
+ "balance-card": {
+  "n": "BalanceCard",
+  "p": [
+   [
+    "label",
+    "Text",
+    "Name of the account.",
+    "Savings"
+   ],
+   [
+    "amount",
+    "Text",
+    "Amount shown.",
+    "$12,480.60"
+   ],
+   [
+    "change",
+    "Text",
+    "Change over the period, with its sign.",
+    "+$320 this month"
+   ],
+   [
+    "seed",
+    "1 to 999",
+    "Any number. Changes the sample line.",
+    "21"
+   ]
+  ],
+  "u": "import { BalanceCard } from \"@/components/ui/balance-card\"\n\n<BalanceCard\n  label=\"Savings\"\n  amount=\"$12,480.60\"\n  change=\"+$320 this month\"\n  seed={21}\n/>",
+  "a": "The hide button says whether the amount is hidden.",
+  "v": "Hiding the amount only covers it on screen. It is not a security feature.",
+  "l": [],
+  "r": [
+   [
+    "asset-summary",
+    "Asset Summary"
+   ],
+   [
+    "convert-card",
+    "Convert Card"
+   ],
+   [
+    "order-ticket",
+    "Order Ticket"
+   ]
+  ]
+ },
+ "topic-tabs": {
+  "n": "TopicTabs",
+  "p": [
+   [
+    "items",
+    "List: label",
+    "Names of the tabs.",
+    "7 items"
+   ]
+  ],
+  "u": "import { TopicTabs } from \"@/components/ui/topic-tabs\"\n\n<TopicTabs\n  items={[\n    { label: \"For you\" },\n    { label: \"Weather\" },\n  ]}\n/>",
+  "a": "A labeled group of buttons with the current one marked. It scrolls sideways when space runs out.",
+  "v": "Skip it when the choices change a setting. Segmented Control fits that.",
+  "l": [],
+  "r": [
+   [
+    "segmented-control",
+    "Segmented Control"
+   ],
+   [
+    "filter-grid",
+    "Filter Grid"
+   ],
+   [
+    "side-navigation",
+    "Side Navigation"
+   ]
+  ]
+ },
+ "question-market": {
+  "n": "QuestionMarket",
+  "p": [
+   [
+    "question",
+    "Text",
+    "What people are guessing.",
+    "When will the river ferry reopen?"
+   ],
+   [
+    "closes",
+    "Text",
+    "When it ends.",
+    "Closes June 30"
+   ],
+   [
+    "volume",
+    "Text",
+    "How much has been put in.",
+    "3,180 forecasts"
+   ],
+   [
+    "options",
+    "List: name, chance",
+    "Answers and their chance in percent.",
+    "3 items"
+   ]
+  ],
+  "u": "import { QuestionMarket } from \"@/components/ui/question-market\"\n\n<QuestionMarket\n  question=\"When will the river ferry reopen?\"\n  closes=\"Closes June 30\"\n  volume=\"3,180 forecasts\"\n  options={[\n    { name: \"Before July\", chance: 58 },\n    { name: \"In July\", chance: 27 },\n  ]}\n/>",
+  "a": "Each answer is a button that says whether it is picked, with its chance written out.",
+  "v": "Sample design only. Real money markets need licenses in most places.",
+  "l": [],
+  "r": [
+   [
+    "quick-poll",
+    "Quick Poll"
+   ],
+   [
+    "fixture-card",
+    "Fixture Card"
+   ],
+   [
+    "rising-topics",
+    "Rising Topics"
+   ]
+  ]
+ },
+ "price-tape": {
+  "n": "PriceTape",
+  "p": [
+   [
+    "seconds",
+    "5 to 120",
+    "Time for one full pass.",
+    "28"
+   ],
+   [
+    "items",
+    "List: name, value, change",
+    "Names, prices and changes.",
+    "6 items"
+   ]
+  ],
+  "u": "import { PriceTape } from \"@/components/ui/price-tape\"\n\n<PriceTape\n  seconds={28}\n  items={[\n    { name: \"Oats\", value: \"3.82\", change: 1.1 },\n    { name: \"Silver\", value: \"31.04\", change: -0.6 },\n  ]}\n/>",
+  "a": "Stops for reduced motion. Rises and falls have a sign, not only a color.",
+  "v": "Skip it for information people must catch. Moving text is easy to miss.",
+  "l": [],
+  "r": [
+   [
+    "logo-drift",
+    "Logo Drift"
+   ],
+   [
+    "watchlist",
+    "Watchlist"
+   ],
+   [
+    "price-chart",
+    "Price Chart"
+   ]
+  ]
+ },
+ "depth-chart": {
+  "n": "DepthChart",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the chart.",
+    "Orders waiting"
+   ],
+   [
+    "middle",
+    "0 to 100000",
+    "Price in the center.",
+    "18.42"
+   ],
+   [
+    "spread",
+    "0.01 to 100",
+    "Gap between buyers and sellers.",
+    "0.05"
+   ],
+   [
+    "seed",
+    "1 to 990",
+    "Any number. Changes the sample shape.",
+    "14"
+   ]
+  ],
+  "u": "import { DepthChart } from \"@/components/ui/depth-chart\"\n\n<DepthChart\n  title=\"Orders waiting\"\n  middle={18.42}\n  spread={0.05}\n  seed={14}\n/>",
+  "a": "Read out as one picture with a sentence that describes it.",
+  "v": "Skip it for people new to trading. Bid Ladder shows the same thing in numbers.",
+  "l": [],
+  "r": [
+   [
+    "bid-ladder",
+    "Bid Ladder"
+   ],
+   [
+    "price-chart",
+    "Price Chart"
+   ],
+   [
+    "order-ticket",
+    "Order Ticket"
+   ]
+  ]
+ },
+ "rising-topics": {
+  "n": "RisingTopics",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the list.",
+    "People are asking about"
+   ],
+   [
+    "items",
+    "List: name, note",
+    "Topics with a short note.",
+    "4 items"
+   ]
+  ],
+  "u": "import { RisingTopics } from \"@/components/ui/rising-topics\"\n\n<RisingTopics\n  title=\"People are asking about\"\n  items={[\n    { name: \"Night trains\", note: \"840 new questions\" },\n    { name: \"Home batteries\", note: \"615 new questions\" },\n  ]}\n/>",
+  "a": "Following is a button that says whether it is on.",
+  "v": "The small bars are decoration. Skip it if readers expect exact numbers.",
+  "l": [],
+  "r": [
+   [
+    "rank-list",
+    "Rank List"
+   ],
+   [
+    "topic-tabs",
+    "Topic Tabs"
+   ],
+   [
+    "question-market",
+    "Question Market"
+   ]
+  ]
+ },
+ "quick-poll": {
+  "n": "QuickPoll",
+  "p": [
+   [
+    "question",
+    "Text",
+    "What you ask.",
+    "Will it snow this weekend?"
+   ],
+   [
+    "first",
+    "Text",
+    "First answer.",
+    "Yes"
+   ],
+   [
+    "second",
+    "Text",
+    "Second answer.",
+    "No"
+   ],
+   [
+    "yes",
+    "0 to 100%",
+    "Share of the first answer before anyone votes, in percent.",
+    "64"
+   ],
+   [
+    "votes",
+    "1 to 10000000",
+    "Votes counted before anyone votes.",
+    "1284"
+   ]
+  ],
+  "u": "import { QuickPoll } from \"@/components/ui/quick-poll\"\n\n<QuickPoll\n  question=\"Will it snow this weekend?\"\n  first=\"Yes\"\n  second=\"No\"\n  yes={64}\n/>",
+  "a": "Answers are buttons that say whether they are picked. Results are written out.",
+  "v": "Votes are not stored. Connect your own database to count them.",
+  "l": [],
+  "r": [
+   [
+    "agreement-scale",
+    "Agreement Scale"
+   ],
+   [
+    "question-market",
+    "Question Market"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ]
+  ]
+ },
+ "fixture-card": {
+  "n": "FixtureCard",
+  "p": [
+   [
+    "league",
+    "Text",
+    "Name of the league.",
+    "Coast League"
+   ],
+   [
+    "time",
+    "Text",
+    "When it starts.",
+    "Saturday, 15:00"
+   ],
+   [
+    "home",
+    "Text",
+    "Home team.",
+    "Port Alder"
+   ],
+   [
+    "away",
+    "Text",
+    "Away team.",
+    "Kestrel Bay"
+   ],
+   [
+    "homeForm",
+    "Text",
+    "Last results at home, such as WWDLW.",
+    "WWDLW"
+   ],
+   [
+    "awayForm",
+    "Text",
+    "Last results away.",
+    "LDWWL"
+   ],
+   [
+    "homeOdds",
+    "0 to 100",
+    "Number for a home win.",
+    "46"
+   ],
+   [
+    "drawOdds",
+    "0 to 100",
+    "Number for a draw.",
+    "29"
+   ],
+   [
+    "awayOdds",
+    "0 to 100",
+    "Number for an away win.",
+    "25"
+   ]
+  ],
+  "u": "import { FixtureCard } from \"@/components/ui/fixture-card\"\n\n<FixtureCard\n  league=\"Coast League\"\n  time=\"Saturday, 15:00\"\n  home=\"Port Alder\"\n  away=\"Kestrel Bay\"\n/>",
+  "a": "Each choice is a button that says whether it is picked, and recent results are read out.",
+  "v": "Skip the odds if you only show the match. Betting has its own rules in most countries.",
+  "l": [],
+  "r": [
+   [
+    "question-market",
+    "Question Market"
+   ],
+   [
+    "quick-poll",
+    "Quick Poll"
+   ],
+   [
+    "day-strip",
+    "Day Strip"
+   ]
+  ]
+ },
+ "order-ticket": {
+  "n": "OrderTicket",
+  "p": [
+   [
+    "item",
+    "Text",
+    "What is being traded.",
+    "Solar Fund"
+   ],
+   [
+    "price",
+    "0.01 to 1000000",
+    "Price of one.",
+    "48.2"
+   ],
+   [
+    "money",
+    "0 to 100000000",
+    "How much the person has.",
+    "900"
+   ]
+  ],
+  "u": "import { OrderTicket } from \"@/components/ui/order-ticket\"\n\n<OrderTicket\n  item=\"Solar Fund\"\n  price={48.2}\n  money={900}\n/>",
+  "a": "The amount field has a label, and the result is announced.",
+  "v": "It never sends an order. Connect it to your own service and add a confirmation.",
+  "l": [],
+  "r": [
+   [
+    "bid-ladder",
+    "Bid Ladder"
+   ],
+   [
+    "slide-to-confirm",
+    "Slide to Confirm"
+   ],
+   [
+    "convert-card",
+    "Convert Card"
+   ]
+  ]
+ },
+ "side-navigation": {
+  "n": "SideNavigation",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Name read out for this menu.",
+    "Harbor Office"
+   ],
+   [
+    "items",
+    "List: label, icon, group, count",
+    "Pages, with an icon, a group and an optional count.",
+    "6 items"
+   ]
+  ],
+  "u": "import { SideNavigation } from \"@/components/ui/side-navigation\"\n\n<SideNavigation\n  title=\"Harbor Office\"\n  items={[\n    { label: \"Overview\", icon: \"home\", group: \"\", count: 0 },\n    { label: \"Reports\", icon: \"chart\", group: \"Work\", count: 4 },\n  ]}\n/>",
+  "a": "A named navigation area. The open page is marked as the current page.",
+  "v": "Skip it for fewer than four pages. Tabs are lighter.",
+  "l": [],
+  "r": [
+   [
+    "file-tree",
+    "File Tree"
+   ],
+   [
+    "workspace-switcher",
+    "Workspace Switcher"
+   ],
+   [
+    "topic-tabs",
+    "Topic Tabs"
+   ]
+  ]
+ },
+ "rank-list": {
+  "n": "RankList",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the list.",
+    "Busiest stations"
+   ],
+   [
+    "unit",
+    "Text",
+    "Word after the numbers.",
+    "Riders today"
+   ],
+   [
+    "items",
+    "List: name, value",
+    "Names and values. The longest bar is the biggest value.",
+    "5 items"
+   ]
+  ],
+  "u": "import { RankList } from \"@/components/ui/rank-list\"\n\n<RankList\n  title=\"Busiest stations\"\n  unit=\"Riders today\"\n  items={[\n    { name: \"Old Harbor\", value: 18420 },\n    { name: \"Market Hall\", value: 15210 },\n  ]}\n/>",
+  "a": "An ordered list with every value written out.",
+  "v": "Skip it when the order does not matter.",
+  "l": [],
+  "r": [
+   [
+    "rising-topics",
+    "Rising Topics"
+   ],
+   [
+    "backing-mix",
+    "Backing Mix"
+   ],
+   [
+    "watchlist",
+    "Watchlist"
+   ]
+  ]
+ },
+ "asset-summary": {
+  "n": "AssetSummary",
+  "p": [
+   [
+    "name",
+    "Text",
+    "Full name.",
+    "Solar Fund"
+   ],
+   [
+    "code",
+    "Text",
+    "Short code.",
+    "SLRF, energy"
+   ],
+   [
+    "value",
+    "Text",
+    "Current value.",
+    "48.20"
+   ],
+   [
+    "change",
+    "Text",
+    "Change, with its sign.",
+    "+2.1% today"
+   ],
+   [
+    "seed",
+    "1 to 999",
+    "Any number. Changes the shape of the sample line.",
+    "9"
+   ],
+   [
+    "facts",
+    "List: label, value",
+    "Extra numbers under the header.",
+    "4 items"
+   ]
+  ],
+  "u": "import { AssetSummary } from \"@/components/ui/asset-summary\"\n\n<AssetSummary\n  name=\"Solar Fund\"\n  code=\"SLRF, energy\"\n  value=\"48.20\"\n  change=\"+2.1% today\"\n/>",
+  "a": "Facts are a real list of names and values. The star button says whether it is on.",
+  "v": "The line is made from the seed, not from real prices. Feed it your own data before showing it as fact.",
+  "l": [],
+  "r": [
+   [
+    "price-chart",
+    "Price Chart"
+   ],
+   [
+    "watchlist",
+    "Watchlist"
+   ],
+   [
+    "fact-table",
+    "Fact Table"
+   ]
+  ]
+ },
+ "rate-history": {
+  "n": "RateHistory",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the chart.",
+    "Rates over time"
+   ],
+   [
+    "first",
+    "Text",
+    "Name of the first line.",
+    "Loan"
+   ],
+   [
+    "second",
+    "Text",
+    "Name of the second line.",
+    "Savings"
+   ],
+   [
+    "months",
+    "6 to 60",
+    "How many months to show.",
+    "24"
+   ],
+   [
+    "seed",
+    "1 to 990",
+    "Any number. Changes the shape of the sample lines.",
+    "7"
+   ]
+  ],
+  "u": "import { RateHistory } from \"@/components/ui/rate-history\"\n\n<RateHistory\n  title=\"Rates over time\"\n  first=\"Loan\"\n  second=\"Savings\"\n  months={24}\n/>",
+  "a": "Read out as one picture with a sentence that describes it.",
+  "v": "The lines are sample data. Replace them before you publish real figures.",
+  "l": [],
+  "r": [
+   [
+    "rate-curve",
+    "Rate Curve"
+   ],
+   [
+    "price-chart",
+    "Price Chart"
+   ],
+   [
+    "depth-chart",
+    "Depth Chart"
+   ]
+  ]
+ },
+ "rate-curve": {
+  "n": "RateCurve",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the curve.",
+    "What borrowing costs"
+   ],
+   [
+    "label",
+    "Text",
+    "Name of the slider.",
+    "Money lent out"
+   ],
+   [
+    "base",
+    "0 to 20%",
+    "Rate when nothing is in use.",
+    "1.5"
+   ],
+   [
+    "bend",
+    "10 to 95%",
+    "Point where the rate starts to climb fast.",
+    "80"
+   ],
+   [
+    "top",
+    "6 to 200%",
+    "Rate when everything is in use.",
+    "38"
+   ]
+  ],
+  "u": "import { RateCurve } from \"@/components/ui/rate-curve\"\n\n<RateCurve\n  title=\"What borrowing costs\"\n  label=\"Money lent out\"\n  base={1.5}\n  bend={80}\n/>",
+  "a": "A real slider with a label, so arrow keys work.",
+  "v": "Skip it for rates that never change. Fact Table is clearer.",
+  "l": [],
+  "r": [
+   [
+    "rate-history",
+    "Rate History"
+   ],
+   [
+    "dial-knob",
+    "Dial Knob"
+   ],
+   [
+    "convert-card",
+    "Convert Card"
+   ]
+  ]
+ },
+ "fact-table": {
+  "n": "FactTable",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the table.",
+    "Lease details"
+   ],
+   [
+    "rows",
+    "List: label, value, copy",
+    "Names and values. Turn on Copy to add a copy button.",
+    "5 items"
+   ]
+  ],
+  "u": "import { FactTable } from \"@/components/ui/fact-table\"\n\n<FactTable\n  title=\"Lease details\"\n  rows={[\n    { label: \"Reference\", value: \"HB-20418\", copy: true },\n    { label: \"Deposit\", value: \"$2,400\", copy: false },\n  ]}\n/>",
+  "a": "A real list of names and values, and each copy button says what it copies.",
+  "v": "Skip it when people compare several things side by side. Use Plan Table.",
+  "l": [],
+  "r": [
+   [
+    "plan-table",
+    "Plan Table"
+   ],
+   [
+    "asset-summary",
+    "Asset Summary"
+   ],
+   [
+    "change-review",
+    "Change Review"
+   ]
+  ]
+ },
+ "backing-mix": {
+  "n": "BackingMix",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the bar.",
+    "What backs this fund"
+   ],
+   [
+    "total",
+    "Text",
+    "The full amount in words.",
+    "$8.4M"
+   ],
+   [
+    "items",
+    "List: name, share",
+    "Parts and their share in percent.",
+    "4 items"
+   ]
+  ],
+  "u": "import { BackingMix } from \"@/components/ui/backing-mix\"\n\n<BackingMix\n  title=\"What backs this fund\"\n  total=\"$8.4M\"\n  items={[\n    { name: \"Government bonds\", share: 46 },\n    { name: \"Property\", share: 27 },\n  ]}\n/>",
+  "a": "Every share is written next to its color.",
+  "v": "Shares should add up to 100. If they do not, use Rank List.",
+  "l": [],
+  "r": [
+   [
+    "rank-list",
+    "Rank List"
+   ],
+   [
+    "context-ring",
+    "Context Ring"
+   ],
+   [
+    "asset-summary",
+    "Asset Summary"
+   ]
+  ]
+ },
+ "work-list": {
+  "n": "WorkList",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the list.",
+    "Before the open day"
+   ],
+   [
+    "placeholder",
+    "Text",
+    "Hint inside the add field.",
+    "Add something"
+   ],
+   [
+    "items",
+    "List: label, due, done",
+    "Tasks shown at the start.",
+    "4 items"
+   ]
+  ],
+  "u": "import { WorkList } from \"@/components/ui/work-list\"\n\n<WorkList\n  title=\"Before the open day\"\n  placeholder=\"Add something\"\n  items={[\n    { label: \"Print name badges\", due: \"Mon\", done: true },\n    { label: \"Confirm the caterer\", due: \"Tue\", done: false },\n  ]}\n/>",
+  "a": "Each task is a real checkbox with its own label. Press Enter in the field to add a task.",
+  "v": "Skip it for long projects with owners and dates across teams. Task Board fits those better.",
+  "l": [],
+  "r": [
+   [
+    "task-board",
+    "Task Board"
+   ],
+   [
+    "reorder-list",
+    "Reorder List"
+   ],
+   [
+    "agent-run",
+    "Agent Run"
+   ]
+  ]
+ },
+ "workspace-switcher": {
+  "n": "WorkspaceSwitcher",
+  "p": [
+   [
+    "action",
+    "Text",
+    "Text of the last row, used to add a space.",
+    "New workspace"
+   ],
+   [
+    "spaces",
+    "List: name, note",
+    "Workspaces to choose from.",
+    "3 items"
+   ]
+  ],
+  "u": "import { WorkspaceSwitcher } from \"@/components/ui/workspace-switcher\"\n\n<WorkspaceSwitcher\n  action=\"New workspace\"\n  spaces={[\n    { name: \"Harbor Office\", note: \"9 people\" },\n    { name: \"Mill Studio\", note: \"4 people\" },\n  ]}\n/>",
+  "a": "Opens from a button that says whether it is open. The current space is marked as pressed.",
+  "v": "Skip it when people only ever have one workspace.",
+  "l": [],
+  "r": [
+   [
+    "side-navigation",
+    "Side Navigation"
+   ],
+   [
+    "command-menu",
+    "Command Menu"
+   ],
+   [
+    "settings-menu",
+    "Settings Menu"
+   ]
+  ]
+ },
+ "action-dock": {
+  "n": "ActionDock",
+  "p": [
+   [
+    "items",
+    "List: label, icon",
+    "Buttons in the dock, from left to right.",
+    "5 items"
+   ]
+  ],
+  "u": "import { ActionDock } from \"@/components/ui/action-dock\"\n\n<ActionDock\n  items={[\n    { label: \"Search\", icon: \"search\" },\n    { label: \"New\", icon: \"plus\" },\n  ]}\n/>",
+  "a": "A labeled toolbar. The active button is marked as pressed, and icons keep their label for screen readers.",
+  "v": "Skip it for more than about five actions. A menu is easier to read.",
+  "l": [],
+  "r": [
+   [
+    "icon-buttons",
+    "Icon Buttons"
+   ],
+   [
+    "side-navigation",
+    "Side Navigation"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ]
+  ]
+ },
+ "sign-in-form": {
+  "n": "SignInForm",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading of the form.",
+    "Welcome back"
+   ],
+   [
+    "note",
+    "Text",
+    "Line under the heading.",
+    "We will email you a link. No password."
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the main button.",
+    "Email me a link"
+   ],
+   [
+    "other",
+    "Text",
+    "Text of the second way to sign in.",
+    "Use a passkey"
+   ],
+   [
+    "done",
+    "Text",
+    "Message after the form is sent.",
+    "Check the inbox for"
+   ]
+  ],
+  "u": "import { SignInForm } from \"@/components/ui/sign-in-form\"\n\n<SignInForm\n  title=\"Welcome back\"\n  note=\"We will email you a link. No password.\"\n  action=\"Email me a link\"\n  other=\"Use a passkey\"\n/>",
+  "a": "The email field has a label. Errors are announced at once, and the success message is announced after sending.",
+  "v": "It only shows the screens. It does not check passwords or create accounts, so connect it to your own sign-in service.",
+  "l": [],
+  "r": [
+   [
+    "account-form",
+    "Account Form"
+   ],
+   [
+    "code-input",
+    "Code Input"
+   ],
+   [
+    "toast-stack",
+    "Toast Stack"
+   ]
+  ]
+ },
+ "settings-menu": {
+  "n": "SettingsMenu",
+  "p": [
+   [
+    "placeholder",
+    "Text",
+    "Hint inside the search field.",
+    "Find a setting"
+   ],
+   [
+    "items",
+    "List: label, note, icon",
+    "Settings pages in the list.",
+    "5 items"
+   ]
+  ],
+  "u": "import { SettingsMenu } from \"@/components/ui/settings-menu\"\n\n<SettingsMenu\n  placeholder=\"Find a setting\"\n  items={[\n    { label: \"Profile\", icon: \"people\", note: \"Your name, photo and the time zone others see.\" },\n    { label: \"Alerts\", icon: \"bell\", note: \"Choose what reaches you, and when it stays quiet.\" },\n  ]}\n/>",
+  "a": "Search has a label, and the open page is marked as pressed.",
+  "v": "Skip it for two or three options. Toggle Row is enough.",
+  "l": [],
+  "r": [
+   [
+    "toggle-row",
+    "Toggle Row"
+   ],
+   [
+    "side-navigation",
+    "Side Navigation"
+   ],
+   [
+    "command-menu",
+    "Command Menu"
+   ]
+  ]
+ },
+ "account-form": {
+  "n": "AccountForm",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading of the form.",
+    "Your account"
+   ],
+   [
+    "name",
+    "Text",
+    "Name filled in at the start.",
+    "Tomas Reyes"
+   ],
+   [
+    "mail",
+    "Text",
+    "Email filled in at the start.",
+    "tomas@example.com"
+   ],
+   [
+    "danger",
+    "Text",
+    "Text of the delete button.",
+    "Delete this account"
+   ]
+  ],
+  "u": "import { AccountForm } from \"@/components/ui/account-form\"\n\n<AccountForm\n  title=\"Your account\"\n  name=\"Tomas Reyes\"\n  mail=\"tomas@example.com\"\n  danger=\"Delete this account\"\n/>",
+  "a": "Fields have labels. Deleting takes a second, separate confirmation.",
+  "v": "It does not save anything by itself. Connect the buttons to your own account service.",
+  "l": [],
+  "r": [
+   [
+    "sign-in-form",
+    "Sign In Form"
+   ],
+   [
+    "settings-menu",
+    "Settings Menu"
+   ],
+   [
+    "toast-stack",
+    "Toast Stack"
+   ]
+  ]
+ },
+ "cookie-notice": {
+  "n": "CookieNotice",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading of the notice.",
+    "Cookies on this site"
+   ],
+   [
+    "text",
+    "Text",
+    "What the cookies are for.",
+    "Some keep the site working. Others help us…"
+   ],
+   [
+    "options",
+    "List: label",
+    "Cookie groups people can switch.",
+    "3 items"
+   ]
+  ],
+  "u": "import { CookieNotice } from \"@/components/ui/cookie-notice\"\n\n<CookieNotice\n  title=\"Cookies on this site\"\n  options={[\n    { label: \"Page statistics\" },\n    { label: \"Saved preferences\" },\n  ]}\n/>",
+  "a": "Choices are real checkboxes, and the saved message is announced.",
+  "v": "It shows the choice but does not block cookies. Your own scripts have to follow the answer.",
+  "l": [],
+  "r": [
+   [
+    "toggle-row",
+    "Toggle Row"
+   ],
+   [
+    "toast-stack",
+    "Toast Stack"
+   ],
+   [
+    "settings-menu",
+    "Settings Menu"
+   ]
+  ]
+ },
+ "plan-table": {
+  "n": "PlanTable",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the table.",
+    "Compare plans"
+   ],
+   [
+    "plans",
+    "List: name, price",
+    "Plans across the top, with their price.",
+    "3 items"
+   ],
+   [
+    "rows",
+    "List: label, first, second, third",
+    "What each plan includes, one row per feature.",
+    "5 items"
+   ]
+  ],
+  "u": "import { PlanTable } from \"@/components/ui/plan-table\"\n\n<PlanTable\n  title=\"Compare plans\"\n  plans={[\n    { name: \"Starter\", price: \"$0\" },\n    { name: \"Team\", price: \"$24\" },\n  ]}\n/>",
+  "a": "A real table with headers. Checks and dashes are read out as words.",
+  "v": "Skip it for a single plan. Price Card says it faster.",
+  "l": [],
+  "r": [
+   [
+    "price-card",
+    "Price Card"
+   ],
+   [
+    "fact-table",
+    "Fact Table"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ]
+  ]
+ },
+ "icon-buttons": {
+  "n": "IconButtons",
+  "p": [
+   [
+    "items",
+    "List: label, icon",
+    "Buttons, each with a label and an icon.",
+    "4 items"
+   ]
+  ],
+  "u": "import { IconButtons } from \"@/components/ui/icon-buttons\"\n\n<IconButtons\n  items={[\n    { label: \"Add\", icon: \"plus\" },\n    { label: \"Send\", icon: \"up\" },\n  ]}\n/>",
+  "a": "Labels stay visible, so nobody has to guess the icon.",
+  "v": "Skip it for your one main action. Use Button.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "button",
+    "Button"
+   ],
+   [
+    "action-dock",
+    "Action Dock"
+   ],
+   [
+    "split-button",
+    "Split Button"
+   ]
+  ]
+ },
+ "split-button": {
+  "n": "SplitButton",
+  "p": [
+   [
+    "options",
+    "List: label, note",
+    "Actions in the menu. The first one is the main button.",
+    "3 items"
+   ]
+  ],
+  "u": "import { SplitButton } from \"@/components/ui/split-button\"\n\n<SplitButton\n  options={[\n    { label: \"Buy now\", note: \"Pay with your saved card\" },\n    { label: \"Add to basket\", note: \"Keep shopping\" },\n  ]}\n/>",
+  "a": "The arrow is its own button, says whether the menu is open, and Escape closes it.",
+  "v": "Skip it when the options are not close cousins of the main action.",
+  "l": [],
+  "r": [
+   [
+    "button",
+    "Button"
+   ],
+   [
+    "status-button",
+    "Status Button"
+   ],
+   [
+    "icon-buttons",
+    "Icon Buttons"
+   ]
+  ]
+ },
+ "status-button": {
+  "n": "StatusButton",
+  "p": [
+   [
+    "idle",
+    "Text",
+    "Text before the click.",
+    "Request access"
+   ],
+   [
+    "busy",
+    "Text",
+    "Text while it works.",
+    "Asking"
+   ],
+   [
+    "done",
+    "Text",
+    "Text when it is finished.",
+    "Asked"
+   ],
+   [
+    "seconds",
+    "0.3 to 10",
+    "How long the working state lasts in the demo.",
+    "1.6"
+   ]
+  ],
+  "u": "import { StatusButton } from \"@/components/ui/status-button\"\n\n<StatusButton\n  idle=\"Request access\"\n  busy=\"Asking\"\n  done=\"Asked\"\n  seconds={1.6}\n/>",
+  "a": "Marked as busy while it works, and each new state is announced.",
+  "v": "Skip it when the result can fail in many ways. Pair it with Toast Stack to explain.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "toast-stack",
+    "Toast Stack"
+   ],
+   [
+    "split-button",
+    "Split Button"
+   ],
+   [
+    "slide-to-confirm",
+    "Slide to Confirm"
+   ]
+  ]
+ },
+ "note-card": {
+  "n": "NoteCard",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading of the note.",
+    "Quiet hours work"
+   ],
+   [
+    "text",
+    "Text",
+    "The part that is always visible.",
+    "Teams that set two quiet hours a day finis…"
+   ],
+   [
+    "more",
+    "Text",
+    "The part that opens.",
+    "Most chose the first two hours of the morn…"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the button that opens it.",
+    "Read the rest"
+   ]
+  ],
+  "u": "import { NoteCard } from \"@/components/ui/note-card\"\n\n<NoteCard\n  title=\"Quiet hours work\"\n  action=\"Read the rest\"\n/>",
+  "a": "The button says whether the note is open.",
+  "v": "Skip it to hide something people must read, such as a price or a warning.",
+  "l": [],
+  "r": [
+   [
+    "question",
+    "Question"
+   ],
+   [
+    "grow-card",
+    "Grow Card"
+   ],
+   [
+    "approval-card",
+    "Approval Card"
+   ]
+  ]
+ },
+ "agreement-scale": {
+  "n": "AgreementScale",
+  "p": [
+   [
+    "question",
+    "Text",
+    "The statement people answer.",
+    "Meetings should end five minutes early"
+   ],
+   [
+    "low",
+    "Text",
+    "Word at the left end.",
+    "Disagree"
+   ],
+   [
+    "high",
+    "Text",
+    "Word at the right end.",
+    "Agree"
+   ],
+   [
+    "steps",
+    "3 to 11",
+    "How many boxes there are.",
+    "7"
+   ]
+  ],
+  "u": "import { AgreementScale } from \"@/components/ui/agreement-scale\"\n\n<AgreementScale\n  question=\"Meetings should end five minutes early\"\n  low=\"Disagree\"\n  high=\"Agree\"\n  steps={7}\n/>",
+  "a": "A labeled group of buttons. The choice is marked as pressed and announced.",
+  "v": "Skip more than seven steps. People stop telling them apart.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "quick-poll",
+    "Quick Poll"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ],
+   [
+    "question",
+    "Question"
+   ]
+  ]
+ },
+ "progress-ring": {
+  "n": "ProgressRing",
+  "p": [
+   [
+    "value",
+    "0 to 100",
+    "How much is done, in percent.",
+    "72"
+   ],
+   [
+    "size",
+    "48 to 400",
+    "Width in pixels.",
+    "148"
+   ],
+   [
+    "label",
+    "Text",
+    "What is being measured.",
+    "Complete"
+   ]
+  ],
+  "u": "import { ProgressRing } from \"@/components/ui/progress-ring\"\n\n<ProgressRing\n  value={72}\n  size={148}\n  label=\"Complete\"\n/>",
+  "a": "Announced as progress with your label and the percent.",
+  "v": "Skip it under 48 pixels. The number no longer fits.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "progress-line",
+    "Progress Line"
+   ],
+   [
+    "progress-dial",
+    "Progress Dial"
+   ],
+   [
+    "context-ring",
+    "Context Ring"
+   ]
+  ]
+ },
+ "progress-line": {
+  "n": "ProgressLine",
+  "p": [
+   [
+    "value",
+    "0 to 100",
+    "How much is done, in percent.",
+    "46"
+   ],
+   [
+    "label",
+    "Text",
+    "What is being measured.",
+    "Importing contacts"
+   ],
+   [
+    "note",
+    "Text",
+    "Small line under the bar.",
+    "About two minutes left"
+   ]
+  ],
+  "u": "import { ProgressLine } from \"@/components/ui/progress-line\"\n\n<ProgressLine\n  value={46}\n  label=\"Importing contacts\"\n  note=\"About two minutes left\"\n/>",
+  "a": "Announced as progress with your label and the percent.",
+  "v": "Skip it when you cannot tell how much is left. Use Loader.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "progress-ring",
+    "Progress Ring"
+   ],
+   [
+    "loader",
+    "Loader"
+   ],
+   [
+    "upload-queue",
+    "Upload Queue"
+   ]
+  ]
+ },
+ "progress-dial": {
+  "n": "ProgressDial",
+  "p": [
+   [
+    "value",
+    "0 to 100",
+    "Where the needle points, in percent.",
+    "64"
+   ],
+   [
+    "size",
+    "80 to 500",
+    "Width in pixels.",
+    "200"
+   ],
+   [
+    "label",
+    "Text",
+    "What is being measured.",
+    "Confidence"
+   ],
+   [
+    "low",
+    "Text",
+    "Word at the left end.",
+    "Low"
+   ],
+   [
+    "high",
+    "Text",
+    "Word at the right end.",
+    "High"
+   ]
+  ],
+  "u": "import { ProgressDial } from \"@/components/ui/progress-dial\"\n\n<ProgressDial\n  value={64}\n  size={200}\n  label=\"Confidence\"\n  low=\"Low\"\n/>",
+  "a": "Announced as a meter with your label and the value.",
+  "v": "Skip it for progress over time. A dial shows a level, not a finish line.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "tick-meter",
+    "Tick Meter"
+   ],
+   [
+    "dial-knob",
+    "Dial Knob"
+   ],
+   [
+    "progress-ring",
+    "Progress Ring"
+   ]
+  ]
+ },
+ "dot-grid": {
+  "n": "DotGrid",
+  "p": [
+   [
+    "pattern",
+    "Tide, Rain, Beacon, Bloom, Stairs, Weave, Snake, Cross, Border, Bars, Blink, Gate, Heart, Corners, Slope, Orbit, Scan, Fold, Drift",
+    "Which of the nineteen patterns to play.",
+    "Tide"
+   ],
+   [
+    "size",
+    "16 to 300",
+    "Width in pixels.",
+    "56"
+   ],
+   [
+    "seconds",
+    "0.4 to 8",
+    "Time for one full loop.",
+    "1.6"
+   ],
+   [
+    "square",
+    "On or off",
+    "Square dots instead of round ones.",
+    "Off"
+   ],
+   [
+    "label",
+    "Text",
+    "What screen readers hear.",
+    "Loading"
+   ]
+  ],
+  "u": "import { DotGrid } from \"@/components/ui/dot-grid\"\n\n<DotGrid\n  pattern=\"tide\"\n  size={56}\n  seconds={1.6}\n  label=\"Loading\"\n/>",
+  "a": "Announced as a status with your label.",
+  "v": "Use one pattern per page. Several at once compete for attention.",
+  "l": [
+   [
+    "Motion",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "loader",
+    "Loader"
+   ],
+   [
+    "ascii-loader",
+    "ASCII Loader"
+   ],
+   [
+    "grid-wave",
+    "Grid Wave"
+   ]
+  ]
+ },
+ "kit-button": {
+  "n": "KitButton",
+  "p": [
+   [
+    "label",
+    "Text",
+    "Text on the button.",
+    "Browse components"
+   ],
+   [
+    "variant",
+    "primary, secondary",
+    "Primary for the main action, secondary for the rest.",
+    "primary"
+   ],
+   [
+    "href",
+    "Text",
+    "Renders a link instead of a button.",
+    ""
+   ]
+  ],
+  "u": "import { KitButton } from \"@/components/ui/kit-button\"\n\n<KitButton\n  label=\"Browse components\"\n  variant=\"primary\"\n/>",
+  "a": "A real button or link with a clear focus ring.",
+  "v": "Keep to one primary button per view.",
+  "l": [],
+  "r": [
+   [
+    "magnet-button",
+    "Magnet Button"
+   ],
+   [
+    "split-button",
+    "Split Button"
+   ],
+   [
+    "status-button",
+    "Status Button"
+   ]
+  ]
+ },
+ "toggle-row": {
+  "n": "ToggleRow",
+  "p": [
+   [
+    "label",
+    "Text",
+    "Name of the setting.",
+    "Weekly summary"
+   ],
+   [
+    "note",
+    "Text",
+    "Short line under the name.",
+    "Sent every Monday at 9:00"
+   ],
+   [
+    "checked",
+    "On or off",
+    "Turns it on or off from your own code.",
+    ""
+   ],
+   [
+    "defaultChecked",
+    "On or off",
+    "Whether it is on at the start.",
+    "On"
+   ],
+   [
+    "onCheckedChange",
+    "Action",
+    "Runs with true or false when it changes.",
+    ""
+   ]
+  ],
+  "u": "import { ToggleRow } from \"@/components/ui/toggle-row\"\n\n<ToggleRow\n  label=\"Weekly summary\"\n  note=\"Sent every Monday at 9:00\"\n/>",
+  "a": "A real switch that says on or off.",
+  "v": "Skip it when the change needs a Save button. Use a checkbox.",
+  "l": [],
+  "r": [
+   [
+    "sound-switch",
+    "Sound Switch"
+   ],
+   [
+    "settings-menu",
+    "Settings Menu"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ]
+  ]
+ },
+ "segmented-control": {
+  "n": "SegmentedControl",
+  "p": [
+   [
+    "options",
+    "List: text",
+    "Choices, from left to right.",
+    "Sample"
+   ],
+   [
+    "value",
+    "Text",
+    "The chosen option, set from your own code.",
+    ""
+   ],
+   [
+    "defaultValue",
+    "Text",
+    "Option chosen at the start.",
+    ""
+   ],
+   [
+    "onValueChange",
+    "Action",
+    "Runs with the new option when it changes.",
+    ""
+   ]
+  ],
+  "u": "import { SegmentedControl } from \"@/components/ui/segmented-control\"\n\n<SegmentedControl />",
+  "a": "Works like radio buttons: Tab reaches it, arrow keys move the choice.",
+  "v": "Skip more than four options. Use a menu.",
+  "l": [],
+  "r": [
+   [
+    "topic-tabs",
+    "Topic Tabs"
+   ],
+   [
+    "toggle-row",
+    "Toggle Row"
+   ],
+   [
+    "day-strip",
+    "Day Strip"
+   ]
+  ]
+ },
+ "question": {
+  "n": "Question",
+  "p": [
+   [
+    "question",
+    "Text",
+    "Text that is always visible.",
+    "Which one should I get?"
+   ],
+   [
+    "answer",
+    "Text",
+    "Text that opens.",
+    "Get the components if you already have a site. Get the template if you want a finished one. Get both if you want to start fast and keep adding."
+   ],
+   [
+    "open",
+    "On or off",
+    "Opens or closes it from your own code.",
+    ""
+   ],
+   [
+    "defaultOpen",
+    "On or off",
+    "Whether it is open at the start.",
+    "On"
+   ],
+   [
+    "onOpenChange",
+    "Action",
+    "Runs with true or false when it opens or closes.",
+    ""
+   ]
+  ],
+  "u": "import { Question } from \"@/components/ui/question\"\n\n<Question\n  question=\"Which one should I get?\"\n  answer=\"Get the components if you already have a site. Get the template if you want a finished one. Get both if you want to start fast and keep adding.\"\n/>",
+  "a": "The question is a button that says whether it is open and points to its answer.",
+  "v": "Skip it for things everyone needs. Say those on the page.",
+  "l": [],
+  "r": [
+   [
+    "note-card",
+    "Note Card"
+   ],
+   [
+    "stream-answer",
+    "Stream Answer"
+   ],
+   [
+    "side-navigation",
+    "Side Navigation"
+   ]
+  ]
+ },
+ "approval-card": {
+  "n": "ApprovalCard",
+  "p": [
+   [
+    "person",
+    "Text",
+    "Who is asking.",
+    "Ines Okafor"
+   ],
+   [
+    "request",
+    "Text",
+    "What they want to do.",
+    "Wants to publish the spring price list"
+   ],
+   [
+    "detail",
+    "Text",
+    "What will happen.",
+    "14 prices change. Goes live on Thursday at 8:00."
+   ],
+   [
+    "status",
+    "waiting, approved, sent-back",
+    "State set from your own code.",
+    ""
+   ],
+   [
+    "defaultStatus",
+    "waiting, approved, sent-back",
+    "State at the start.",
+    "waiting"
+   ],
+   [
+    "onStatusChange",
+    "Action",
+    "Runs with the new state when someone decides.",
+    ""
+   ]
+  ],
+  "u": "import { ApprovalCard } from \"@/components/ui/approval-card\"\n\n<ApprovalCard\n  person=\"Ines Okafor\"\n  request=\"Wants to publish the spring price list\"\n  detail=\"14 prices change. Goes live on Thursday at 8:00.\"\n  defaultStatus=\"waiting\"\n/>",
+  "a": "Two plain buttons, and the decision is announced.",
+  "v": "Skip it for actions that are easy to undo. Let people act, then offer undo.",
+  "l": [],
+  "r": [
+   [
+    "agent-run",
+    "Agent Run"
+   ],
+   [
+    "slide-to-confirm",
+    "Slide to Confirm"
+   ],
+   [
+    "change-review",
+    "Change Review"
+   ]
+  ]
+ },
+ "prompt-field": {
+  "n": "PromptField",
+  "p": [
+   [
+    "defaultValue",
+    "Text",
+    "Text in the field at the start.",
+    "Turn these interview notes into three clear findings"
+   ],
+   [
+    "placeholder",
+    "Text",
+    "Hint inside the empty field.",
+    "Ask for something"
+   ],
+   [
+    "defaultFile",
+    "Text",
+    "File name shown in the attachment chip. Pass an empty string for none.",
+    "interviews-march.txt"
+   ],
+   [
+    "onSend",
+    "Action",
+    "Runs with the text and the file name.",
+    ""
+   ]
+  ],
+  "u": "import { PromptField } from \"@/components/ui/prompt-field\"\n\n<PromptField\n  defaultValue=\"Turn these interview notes into three clear findings\"\n  placeholder=\"Ask for something\"\n  defaultFile=\"interviews-march.txt\"\n/>",
+  "a": "The field has a label, and every icon button has a name.",
+  "v": "The file chip is only a name. Uploading is up to your own code.",
+  "l": [],
+  "r": [
+   [
+    "stream-answer",
+    "Stream Answer"
+   ],
+   [
+    "assistant-thread",
+    "Assistant Thread"
+   ],
+   [
+    "upload-queue",
+    "Upload Queue"
+   ]
+  ]
+ },
+ "upload-queue": {
+  "n": "UploadQueue",
+  "p": [
+   [
+    "items",
+    "List",
+    "Files with their size, state and progress.",
+    "Sample"
+   ]
+  ],
+  "u": "import { UploadQueue } from \"@/components/ui/upload-queue\"\n\n<UploadQueue />",
+  "a": "A real list, and each moving file is announced as progress.",
+  "v": "It shows progress but does not upload. Feed it from your own uploader.",
+  "l": [],
+  "r": [
+   [
+    "progress-line",
+    "Progress Line"
+   ],
+   [
+    "prompt-field",
+    "Prompt Field"
+   ],
+   [
+    "file-tree",
+    "File Tree"
+   ]
+  ]
+ },
+ "day-strip": {
+  "n": "DayStrip",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the days.",
+    "Pick a review day"
+   ],
+   [
+    "days",
+    "List",
+    "Days with a number, a message and whether they are free.",
+    "Sample"
+   ],
+   [
+    "value",
+    "Number",
+    "The chosen day, set from your own code.",
+    ""
+   ],
+   [
+    "defaultValue",
+    "Number",
+    "Day chosen at the start, counted from 0.",
+    "1"
+   ],
+   [
+    "onValueChange",
+    "Action",
+    "Runs with the number of the chosen day.",
+    ""
+   ]
+  ],
+  "u": "import { DayStrip } from \"@/components/ui/day-strip\"\n\n<DayStrip\n  title=\"Pick a review day\"\n  defaultValue={1}\n/>",
+  "a": "Works like radio buttons, and the message for the chosen day is announced.",
+  "v": "Skip it for dates more than a week away. Use Month Picker.",
+  "l": [],
+  "r": [
+   [
+    "month-picker",
+    "Month Picker"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ],
+   [
+    "fixture-card",
+    "Fixture Card"
+   ]
+  ]
+ },
+ "price-card": {
+  "n": "PriceCard",
+  "p": [
+   [
+    "name",
+    "Text",
+    "Name of the plan.",
+    "Components + Template"
+   ],
+   [
+    "summary",
+    "Text",
+    "Who it is for, in one line.",
+    "Both together, for less."
+   ],
+   [
+    "price",
+    "Text",
+    "Price with its sign.",
+    "$89"
+   ],
+   [
+    "billing",
+    "Text",
+    "How it is paid, such as per month.",
+    "Paid once"
+   ],
+   [
+    "features",
+    "List: text",
+    "What is included.",
+    "Sample"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the button.",
+    "Get both"
+   ],
+   [
+    "href",
+    "Text",
+    "Where the button leads.",
+    ""
+   ],
+   [
+    "onAction",
+    "Action",
+    "Runs on click when there is no link.",
+    ""
+   ],
+   [
+    "featured",
+    "On or off",
+    "Highlights the plan: lighter fill, stronger edge and a primary button.",
+    "Off"
+   ]
+  ],
+  "u": "import { PriceCard } from \"@/components/ui/price-card\"\n\n<PriceCard\n  name=\"Components + Template\"\n  summary=\"Both together, for less.\"\n  price=\"$89\"\n  billing=\"Paid once\"\n/>",
+  "a": "Features are a real list, and the button is a real link.",
+  "v": "Skip more than three next to each other. Use Plan Table.",
+  "l": [],
+  "r": [
+   [
+    "plan-table",
+    "Plan Table"
+   ],
+   [
+    "segmented-control",
+    "Segmented Control"
+   ],
+   [
+    "question",
+    "Question"
+   ]
+  ]
+ },
+ "night-globe": {
+  "n": "NightGlobe",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Text above the globe.",
+    "Who is still awake"
+   ],
+   [
+    "places",
+    "List: name, latitude, longitude",
+    "Cities to mark, with latitude and longitude. The first one sends lines to the others.",
+    "5 items"
+   ],
+   [
+    "speed",
+    "0 to 10",
+    "How fast it turns by itself. 0 stops it.",
+    "2"
+   ],
+   [
+    "stageHeight",
+    "200 to 800",
+    "Height of the globe area in pixels.",
+    "340"
+   ]
+  ],
+  "u": "import { NightGlobe } from \"@/components/ui/night-globe\"\n\n<NightGlobe\n  title=\"Who is still awake\"\n  places={[\n    { name: \"Lisbon\", lat: 38.7, lng: -9.1 },\n    { name: \"Nairobi\", lat: -1.3, lng: 36.8 },\n  ]}\n  speed={2}\n/>",
+  "a": "Every place is also a button under the globe, so dragging is never needed.",
+  "v": "Skip it to give directions. It shows where, not how to get there.",
+  "l": [
+   [
+    "Three.js",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "hour-city",
+    "Hour City"
+   ],
+   [
+    "model-viewer",
+    "Model Viewer"
+   ],
+   [
+    "shape-shift",
+    "Shape Shift"
+   ]
+  ]
+ },
+ "shape-shift": {
+  "n": "ShapeShift",
+  "p": [
+   [
+    "first",
+    "Moon, Ring, Block, Tide, Knot",
+    "Shape shown at the start.",
+    "Moon"
+   ],
+   [
+    "count",
+    "800 to 12000",
+    "Number of points. More points need a faster device.",
+    "5200"
+   ],
+   [
+    "size",
+    "1 to 8",
+    "Size of each point in pixels.",
+    "3"
+   ],
+   [
+    "auto",
+    "On or off",
+    "Moves to the next shape by itself every few seconds.",
+    "On"
+   ],
+   [
+    "stageHeight",
+    "200 to 800",
+    "Height of the drawing area in pixels.",
+    "340"
+   ]
+  ],
+  "u": "import { ShapeShift } from \"@/components/ui/shape-shift\"\n\n<ShapeShift\n  first=\"Moon\"\n  count={5200}\n  size={3}\n/>",
+  "a": "Shapes are chosen with buttons that say which one is on.",
+  "v": "Use one per page. Two of them make older phones warm.",
+  "l": [
+   [
+    "Three.js",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "night-swarm",
+    "Night Swarm"
+   ],
+   [
+    "night-smoke",
+    "Night Smoke"
+   ],
+   [
+    "solid-mark",
+    "Solid Mark"
+   ]
+  ]
+ },
+ "hour-city": {
+  "n": "HourCity",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the city.",
+    "When the work happens"
+   ],
+   [
+    "unit",
+    "Text",
+    "Word after the numbers.",
+    "commits"
+   ],
+   [
+    "seed",
+    "1 to 999",
+    "Any number. Changes the sample week.",
+    "7"
+   ],
+   [
+    "peak",
+    "0 to 23",
+    "Busiest hour, from 0 to 23.",
+    "3"
+   ],
+   [
+    "stageHeight",
+    "200 to 800",
+    "Height of the drawing area in pixels.",
+    "320"
+   ]
+  ],
+  "u": "import { HourCity } from \"@/components/ui/hour-city\"\n\n<HourCity\n  title=\"When the work happens\"\n  unit=\"commits\"\n  seed={7}\n  peak={3}\n/>",
+  "a": "Read out as one picture with the total and the busiest hour.",
+  "v": "The week is sample data. Skip it when people need exact values for every hour.",
+  "l": [
+   [
+    "Three.js",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "rank-list",
+    "Rank List"
+   ],
+   [
+    "night-globe",
+    "Night Globe"
+   ],
+   [
+    "sector-map",
+    "Sector Map"
+   ]
+  ]
+ },
+ "solid-mark": {
+  "n": "SolidMark",
+  "p": [
+   [
+    "shape",
+    "Clock, Bolt, Moon, Star",
+    "Which symbol to show.",
+    "Clock"
+   ],
+   [
+    "depth",
+    "0.1 to 1.5",
+    "How thick it is.",
+    "0.5"
+   ],
+   [
+    "speed",
+    "0 to 10",
+    "How fast it turns by itself. 0 stops it.",
+    "3"
+   ],
+   [
+    "stageHeight",
+    "160 to 800",
+    "Height of the drawing area in pixels.",
+    "320"
+   ],
+   [
+    "note",
+    "Text",
+    "Small line under the symbol.",
+    "Drag it, then let go"
+   ]
+  ],
+  "u": "import { SolidMark } from \"@/components/ui/solid-mark\"\n\n<SolidMark\n  shape=\"Clock\"\n  depth={0.5}\n  speed={3}\n  note=\"Drag it, then let go\"\n/>",
+  "a": "Read out as one picture with the name of the shape.",
+  "v": "Skip it for your real logo. Use Model Viewer with your own file.",
+  "l": [
+   [
+    "Three.js",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "model-viewer",
+    "Model Viewer"
+   ],
+   [
+    "morph-icon",
+    "Morph Icon"
+   ],
+   [
+    "foil-card",
+    "Foil Card"
+   ]
+  ]
+ },
+ "dither-sky": {
+  "n": "DitherSky",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Large text over the sky.",
+    "The office is quiet now"
+   ],
+   [
+    "text",
+    "Text",
+    "Smaller text under it.",
+    "A living night sky, drawn with three colors."
+   ],
+   [
+    "grain",
+    "1 to 10",
+    "Size of the dots in pixels.",
+    "2"
+   ],
+   [
+    "speed",
+    "0 to 5",
+    "How fast the clouds move. 0 stops them.",
+    "1"
+   ],
+   [
+    "stageHeight",
+    "200 to 1000",
+    "Height in pixels.",
+    "340"
+   ]
+  ],
+  "u": "import { DitherSky } from \"@/components/ui/dither-sky\"\n\n<DitherSky\n  title=\"The office is quiet now\"\n  text=\"A living night sky, drawn with three colors.\"\n  grain={2}\n  speed={1}\n/>",
+  "a": "The text is normal text, and the sky is hidden from screen readers.",
+  "v": "Skip long text on top. The dots make small letters hard to read.",
+  "l": [
+   [
+    "Three.js",
+    "MIT"
+   ]
+  ],
+  "r": [
+   [
+    "ripple-pool",
+    "Ripple Pool"
+   ],
+   [
+    "ink-flow",
+    "Ink Flow"
+   ],
+   [
+    "light-shafts",
+    "Light Shafts"
+   ]
+  ]
+ },
+ "flip-clock": {
+  "n": "FlipClock",
+  "p": [
+   [
+    "mode",
+    "Local time, Count from",
+    "Shows the visitor's own time, or counts up from a time you set.",
+    "Local time"
+   ],
+   [
+    "start",
+    "Text",
+    "Time to count from, such as 03:00.",
+    "03:00"
+   ],
+   [
+    "label",
+    "Text",
+    "Small line under the clock.",
+    "Go to bed"
+   ]
+  ],
+  "u": "import { FlipClock } from \"@/components/ui/flip-clock\"\n\n<FlipClock\n  mode=\"Local time\"\n  start=\"03:00\"\n  label=\"Go to bed\"\n/>",
+  "a": "Announced as a timer in hours and minutes, so it does not speak every second.",
+  "v": "It does not count down to a date. Skip it for launch deadlines.",
+  "l": [],
+  "r": [
+   [
+    "month-picker",
+    "Month Picker"
+   ],
+   [
+    "take-apart",
+    "Take Apart"
+   ],
+   [
+    "day-strip",
+    "Day Strip"
+   ]
+  ]
+ },
+ "split-headline": {
+  "n": "SplitHeadline",
+  "p": [
+   [
+    "text",
+    "Text",
+    "The headline.",
+    "Nobody ships at noon. The good commits lan…"
+   ],
+   [
+    "by",
+    "Letters, Words, Lines",
+    "What moves: letters, words or whole lines.",
+    "Letters"
+   ],
+   [
+    "tag",
+    "h1, h2, h3, p",
+    "Heading level for search engines and screen readers. Use h1 once per page.",
+    "p"
+   ],
+   [
+    "size",
+    "16 to 160",
+    "Size of the text in pixels.",
+    "40"
+   ],
+   [
+    "replay",
+    "On or off",
+    "Shows a button that plays it again.",
+    "On"
+   ]
+  ],
+  "u": "import { SplitHeadline } from \"@/components/ui/split-headline\"\n\n<SplitHeadline\n  text=\"Nobody ships at noon. The good commits land after three.\"\n  by=\"Letters\"\n  tag=\"p\"\n  size={40}\n/>",
+  "a": "Read out as one sentence, not letter by letter.",
+  "v": "Use it once per page, for the line that matters most.",
+  "l": [
+   [
+    "GSAP",
+    "its own free license"
+   ]
+  ],
+  "r": [
+   [
+    "letter-depth",
+    "Letter Depth"
+   ],
+   [
+    "scramble-label",
+    "Scramble Label"
+   ],
+   [
+    "typed-line",
+    "Typed Line"
+   ]
+  ]
+ },
+ "filter-grid": {
+  "n": "FilterGrid",
+  "p": [
+   [
+    "items",
+    "List: label, group",
+    "Tiles with a label and a group. Groups become the filter buttons.",
+    "9 items"
+   ]
+  ],
+  "u": "import { FilterGrid } from \"@/components/ui/filter-grid\"\n\n<FilterGrid\n  items={[\n    { label: \"Night bus\", group: \"City\" },\n    { label: \"Desk lamp\", group: \"Home\" },\n  ]}\n/>",
+  "a": "Filters are buttons that say which one is on and how many tiles each has.",
+  "v": "Skip more than about 40 tiles. Moving them all at once gets slow.",
+  "l": [
+   [
+    "GSAP",
+    "its own free license"
+   ]
+  ],
+  "r": [
+   [
+    "topic-tabs",
+    "Topic Tabs"
+   ],
+   [
+    "reorder-list",
+    "Reorder List"
+   ],
+   [
+    "spotlight-grid",
+    "Spotlight Grid"
+   ]
+  ]
+ },
+ "route-line": {
+  "n": "RouteLine",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Name of the trip.",
+    "Parcel 0317"
+   ],
+   [
+    "stops",
+    "List: name, note",
+    "Stops with a name and a short note.",
+    "4 items"
+   ],
+   [
+    "seconds",
+    "1 to 20",
+    "Time for the full route.",
+    "4"
+   ]
+  ],
+  "u": "import { RouteLine } from \"@/components/ui/route-line\"\n\n<RouteLine\n  title=\"Parcel 0317\"\n  stops={[\n    { name: \"Depot\", note: \"Left at 03:02\" },\n    { name: \"Bridge\", note: \"Crossed the river\" },\n  ]}\n  seconds={4}\n/>",
+  "a": "Play and pause are one button, and the slider works with arrow keys. The current stop is announced.",
+  "v": "The path is drawn, not a real map.",
+  "l": [
+   [
+    "GSAP",
+    "its own free license"
+   ]
+  ],
+  "r": [
+   [
+    "branch-story",
+    "Branch Story"
+   ],
+   [
+    "pinned-story",
+    "Pinned Story"
+   ],
+   [
+    "progress-line",
+    "Progress Line"
+   ]
+  ]
+ },
+ "morph-icon": {
+  "n": "MorphIcon",
+  "p": [
+   [
+    "size",
+    "40 to 240",
+    "Width in pixels.",
+    "88"
+   ],
+   [
+    "first",
+    "Play, Pause, Stop, Done",
+    "Shape shown at the start.",
+    "Play"
+   ],
+   [
+    "onStep",
+    "Action",
+    "Runs on every click.",
+    ""
+   ]
+  ],
+  "u": "import { MorphIcon } from \"@/components/ui/morph-icon\"\n\n<MorphIcon\n  size={88}\n  first=\"Play\"\n/>",
+  "a": "A button whose name follows the shape, such as Play or Done.",
+  "v": "The four shapes are built in. A developer can add more in the code.",
+  "l": [
+   [
+    "GSAP",
+    "its own free license"
+   ]
+  ],
+  "r": [
+   [
+    "button",
+    "Button"
+   ],
+   [
+    "status-button",
+    "Status Button"
+   ],
+   [
+    "lottie-player",
+    "Lottie Player"
+   ]
+  ]
+ },
+ "magnet-button": {
+  "n": "MagnetButton",
+  "p": [
+   [
+    "label",
+    "Text",
+    "Text on the button.",
+    "Stay up late"
+   ],
+   [
+    "link",
+    "Link",
+    "Where it leads. Leave empty for a plain button.",
+    ""
+   ],
+   [
+    "look",
+    "Outlined, Solid, Quiet",
+    "Style of the button: outlined, solid or quiet.",
+    "Outlined"
+   ],
+   [
+    "glow",
+    "On or off",
+    "Light that follows the pointer inside the button.",
+    "On"
+   ],
+   [
+    "reach",
+    "0 to 120",
+    "Space around the button that attracts it, in pixels.",
+    "40"
+   ],
+   [
+    "pull",
+    "0 to 80%",
+    "How far it leans toward the pointer, in percent.",
+    "32"
+   ],
+   [
+    "onPress",
+    "Action",
+    "Runs on click.",
+    ""
+   ]
+  ],
+  "u": "import { MagnetButton } from \"@/components/ui/magnet-button\"\n\n<MagnetButton\n  label=\"Stay up late\"\n  look=\"Outlined\"\n  reach={40}\n  pull={32}\n/>",
+  "a": "A real button or link. It stays still on touch screens and for reduced motion.",
+  "v": "Use it once per page. If everything leans, nothing stands out.",
+  "l": [
+   [
+    "GSAP",
+    "its own free license"
+   ]
+  ],
+  "r": [
+   [
+    "button",
+    "Button"
+   ],
+   [
+    "spotlight-grid",
+    "Spotlight Grid"
+   ],
+   [
+    "cursor-trail",
+    "Cursor Trail"
+   ]
+  ]
+ },
+ "dial-knob": {
+  "n": "DialKnob",
+  "p": [
+   [
+    "label",
+    "Text",
+    "What the knob changes.",
+    "Screen warmth"
+   ],
+   [
+    "unit",
+    "Text",
+    "Word under the number.",
+    "percent"
+   ],
+   [
+    "low",
+    "-1000 to 1000",
+    "Lowest value.",
+    "0"
+   ],
+   [
+    "high",
+    "-1000 to 1000",
+    "Highest value.",
+    "100"
+   ],
+   [
+    "step",
+    "0.1 to 100",
+    "Size of one step.",
+    "2"
+   ],
+   [
+    "start",
+    "-1000 to 1000",
+    "Value at the start.",
+    "64"
+   ]
+  ],
+  "u": "import { DialKnob } from \"@/components/ui/dial-knob\"\n\n<DialKnob\n  label=\"Screen warmth\"\n  unit=\"percent\"\n  low={0}\n  high={100}\n/>",
+  "a": "A real slider: arrow keys move one step, Page Up and Page Down move five, Home and End jump to the ends.",
+  "v": "Skip it for exact numbers. Add a number field next to it.",
+  "l": [
+   [
+    "GSAP",
+    "its own free license"
+   ]
+  ],
+  "r": [
+   [
+    "progress-dial",
+    "Progress Dial"
+   ],
+   [
+    "sound-switch",
+    "Sound Switch"
+   ],
+   [
+    "rate-curve",
+    "Rate Curve"
+   ]
+  ]
+ }
+}

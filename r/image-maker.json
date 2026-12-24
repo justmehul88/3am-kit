@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-maker",
+  "title": "Image Maker",
+  "description": "A picture that appears tile by tile.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/image-maker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useInView, animate } from \"framer-motion\"\nimport { useStill, card, c, between, bare, small, num } from \"@/registry/3am/lib/kit\"\n\nexport interface ImageMakerProps {\n  /** What the picture was asked to be. */\n  prompt?: string\n  /** Picture shown at the end. Leave empty for the drawn sample. */\n  image?: { src?: string } | null\n  /** How long the making takes in the demo. */\n  seconds?: number\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A picture that appears tile by tile.\n *\n * Keyboard and screen readers: The picture is described by its prompt.\n *\n * When not to use it: It does not make images. It shows the wait and the result, so connect your own image service.\n *\n * @example\n * <ImageMaker\n *   prompt=\"A lake at first light\"\n *   seconds={4}\n * />\n */\nexport function ImageMaker({ prompt = \"A lake at first light\", image, seconds = 4, style }: ImageMakerProps) {\n  const still = useStill()\n  const ref = React.useRef<HTMLDivElement>(null)\n  const inView = useInView(ref, { once: true, amount: 0.4 })\n  const [pct, setPct] = React.useState(still ? 58 : 0)\n  const [run, setRun] = React.useState(0)\n  React.useEffect(() => {\n    if (still) {\n      setPct(58)\n      return\n    }\n    if (!inView) return\n    const a = animate(0, 100, { duration: seconds, ease: \"linear\", onUpdate: setPct })\n    return () => a.stop()\n  }, [still, inView, run, seconds])\n  const cols = 12,\n    rows = 8,\n    ready = pct >= 100\n  const art = image?.src\n    ? \"center / cover url(\" + image.src + \")\"\n    : \"radial-gradient(60% 70% at 72% 28%, #F6E9D8 0%, #E8A98C 22%, transparent 48%), linear-gradient(180deg, #24435A 0%, #5E8FA8 46%, #1C3A38 47%, #0F2322 100%)\"\n  return (\n    <div ref={ref} style={{ ...style, ...card, padding: 12 }}>\n      <div\n        role=\"img\"\n        aria-label={prompt}\n        style={{ position: \"relative\", aspectRatio: \"3 / 2\", borderRadius: 0, overflow: \"hidden\", background: art }}\n      >\n        <div\n          style={{\n            position: \"absolute\",\n            inset: 0,\n            display: \"grid\",\n            gridTemplateColumns: \"repeat(\" + cols + \", 1fr)\",\n            gridTemplateRows: \"repeat(\" + rows + \", 1fr)\",\n          }}\n        >\n          {Array.from({ length: cols * rows }, (_, i) => {\n            const x = i % cols,\n              y = Math.floor(i / cols)\n            const turn = (((x * 5 + y * 7) % 13) / 13) * 34 + ((x + y) / (cols + rows)) * 62\n            const open = pct > turn\n            return (\n              <span\n                key={i}\n                style={{\n                  background: (x + y) % 2 ? c.raised : c.control,\n                  transform: open ? \"scale(0)\" : \"scale(1.02)\",\n                  transition: \"transform .45s cubic-bezier(.2,.8,.2,1)\",\n                }}\n              />\n            )\n          })}\n        </div>\n      </div>\n      <div style={{ ...between, padding: \"12px 4px 2px\" }}>\n        <span style={{ overflow: \"hidden\", textOverflow: \"ellipsis\", whiteSpace: \"nowrap\" }}>{prompt}</span>\n        {ready ? (\n          <button\n            className=\"kit-btn\"\n            type=\"button\"\n            onClick={() => setRun(run + 1)}\n            style={{ ...bare, color: c.arc, whiteSpace: \"nowrap\" }}\n          >\n            Draw again\n          </button>\n        ) : (\n          <span style={{ ...small, ...num }}>{Math.round(pct)}%</span>\n        )}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

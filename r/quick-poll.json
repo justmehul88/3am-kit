@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quick-poll",
+  "title": "Quick Poll",
+  "description": "Two answers that resize with the vote.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/quick-poll.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { button, num, card, strong, small } from \"@/registry/3am/lib/kit\"\n\nexport interface QuickPollProps {\n  /** What you ask. */\n  question?: string\n  /** First answer. */\n  first?: string\n  /** Second answer. */\n  second?: string\n  /** Share of the first answer before anyone votes, in percent. */\n  yes?: number\n  /** Votes counted before anyone votes. */\n  votes?: number\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * Two answers that resize with the vote.\n *\n * Keyboard and screen readers: Answers are buttons that say whether they are picked. Results are written out.\n *\n * When not to use it: Votes are not stored. Connect your own database to count them.\n *\n * @example\n * <QuickPoll\n *   question=\"Will it snow this weekend?\"\n *   first=\"Yes\"\n *   second=\"No\"\n *   yes={64}\n * />\n */\nexport function QuickPoll({\n  question = \"Will it snow this weekend?\",\n  yes = 64,\n  votes = 1284,\n  first = \"Yes\",\n  second = \"No\",\n  style,\n}: QuickPollProps) {\n  const [pick, setPick] = React.useState<\"a\" | \"b\" | null>(null)\n  const a = Math.round((((yes / 100) * votes + (pick === \"a\" ? 1 : 0)) / (votes + (pick ? 1 : 0))) * 100)\n  const side = (key: \"a\" | \"b\", label: string, v: number) => (\n    <button\n      className=\"kit-btn\"\n      type=\"button\"\n      aria-pressed={pick === key}\n      onClick={() => setPick(pick === key ? null : key)}\n      style={{\n        ...button(pick === key ? \"accent\" : \"quiet\"),\n        flex: pick ? Math.max(28, v) : 50,\n        minWidth: 0,\n        justifyContent: \"space-between\",\n        transition: \"flex .4s cubic-bezier(.2,.8,.2,1)\",\n      }}\n    >\n      <span>{label}</span>\n      {pick && <span style={num}>{v}%</span>}\n    </button>\n  )\n  return (\n    <div style={{ ...style, ...card, padding: 18 }}>\n      <div style={{ ...strong, marginBottom: 14 }}>{question}</div>\n      <div style={{ display: \"flex\", gap: 6 }}>\n        {side(\"a\", first, a)}\n        {side(\"b\", second, 100 - a)}\n      </div>\n      <div style={{ ...small, marginTop: 12 }}>{(votes + (pick ? 1 : 0)).toLocaleString(\"en-US\")} votes</div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

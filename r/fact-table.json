@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fact-table",
+  "title": "Fact Table",
+  "description": "Plain facts, with values you can copy.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/fact-table.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useReveal, card, strong, between, c, rise, num, bare } from \"@/registry/3am/lib/kit\"\n\nexport interface FactTableProps {\n  /** Heading above the table. */\n  title?: string\n  /** Names and values. Turn on Copy to add a copy button. */\n  rows?: Array<{ label: string; value: string; copy: boolean }>\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\nconst DEFAULT_FACT_TABLE_ROWS: NonNullable<FactTableProps[\"rows\"]> = [\n  { label: \"Reference\", value: \"HB-20418\", copy: true },\n  { label: \"Deposit\", value: \"$2,400\", copy: false },\n  { label: \"Notice period\", value: \"60 days\", copy: false },\n  { label: \"Late fee\", value: \"1.5% a month\", copy: false },\n  { label: \"Renews\", value: \"March 1, 2028\", copy: false },\n]\n\n/**\n * Plain facts, with values you can copy.\n *\n * Keyboard and screen readers: A real list of names and values, and each copy button says what it copies.\n *\n * When not to use it: Skip it when people compare several things side by side. Use Plan Table.\n *\n * @example\n * <FactTable\n *   title=\"Lease details\"\n *   rows={[\n *     { label: \"Reference\", value: \"HB-20418\", copy: true },\n *     { label: \"Deposit\", value: \"$2,400\", copy: false },\n *   ]}\n * />\n */\nexport function FactTable({ title = \"Lease details\", rows = DEFAULT_FACT_TABLE_ROWS, style }: FactTableProps) {\n  const [ref, shown] = useReveal()\n  const [copied, setCopied] = React.useState(-1)\n  React.useEffect(() => {\n    if (copied < 0) return\n    const t = window.setTimeout(() => setCopied(-1), 1400)\n    return () => window.clearTimeout(t)\n  }, [copied])\n  const copy = (v: string, i: number) => {\n    navigator.clipboard\n      ?.writeText(v)\n      .then(() => setCopied(i))\n      .catch(() => {})\n  }\n  return (\n    <div ref={ref} style={{ ...style, ...card, padding: \"18px 20px 8px\" }}>\n      <div style={{ ...strong, marginBottom: 8 }}>{title}</div>\n      <dl style={{ margin: 0 }}>\n        {rows.map((r: any, i: number) => (\n          <div\n            key={i}\n            className=\"kit-row\"\n            style={{ ...between, minHeight: 44, borderTop: i ? \"1px solid \" + c.line : 0, ...rise(i, shown) }}\n          >\n            <dt style={{ color: c.soft }}>{r.label}</dt>\n            <dd style={{ margin: 0, textAlign: \"right\", ...num }}>\n              {r.copy ? (\n                <button\n                  className=\"kit-btn\"\n                  type=\"button\"\n                  onClick={() => copy(r.value, i)}\n                  aria-label={\"Copy \" + r.label}\n                  style={{ ...bare, minHeight: 32, color: c.arc }}\n                >\n                  {copied === i ? \"Copied\" : r.value}\n                </button>\n              ) : (\n                r.value\n              )}\n            </dd>\n          </div>\n        ))}\n      </dl>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

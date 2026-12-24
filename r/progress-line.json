@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-line",
+  "title": "Progress Line",
+  "description": "A bar with a clear edge and a time note.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/progress-line.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useInView, animate } from \"framer-motion\"\nimport { useStill, type, c, between, strong, num, small } from \"@/registry/3am/lib/kit\"\n\nfunction useGrow(value: number) {\n  const still = useStill()\n  const ref = React.useRef<HTMLDivElement>(null)\n  const inView = useInView(ref, { once: true, amount: 0.5 })\n  const [v, setV] = React.useState(value)\n  React.useEffect(() => {\n    if (still) {\n      setV(value)\n      return\n    }\n    if (!inView) {\n      setV(0)\n      return\n    }\n    const a = animate(0, value, { duration: 1.2, ease: [0.2, 0.8, 0.2, 1], onUpdate: setV })\n    return () => a.stop()\n  }, [still, inView, value])\n  return [ref, v] as const\n}\n\nexport interface ProgressLineProps {\n  /** How much is done, in percent. */\n  value?: number\n  /** What is being measured. */\n  label?: string\n  /** Small line under the bar. */\n  note?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A bar with a clear edge and a time note.\n *\n * Keyboard and screen readers: Announced as progress with your label and the percent.\n *\n * When not to use it: Skip it when you cannot tell how much is left. Use Loader.\n *\n * @example\n * <ProgressLine\n *   value={46}\n *   label=\"Importing contacts\"\n *   note=\"About two minutes left\"\n * />\n */\nexport function ProgressLine({\n  value = 46,\n  label = \"Importing contacts\",\n  note = \"About two minutes left\",\n  style,\n}: ProgressLineProps) {\n  const [ref, v] = useGrow(value)\n  return (\n    <div\n      ref={ref}\n      role=\"progressbar\"\n      aria-label={label}\n      aria-valuenow={value}\n      aria-valuemin={0}\n      aria-valuemax={100}\n      style={{ ...style, ...type, width: \"100%\", color: c.text }}\n    >\n      <div style={{ ...between, marginBottom: 10 }}>\n        <span style={strong}>{label}</span>\n        <span style={num}>{Math.round(v)}%</span>\n      </div>\n      <div style={{ height: 8, borderRadius: 0, background: c.control, position: \"relative\" }}>\n        <span\n          style={{\n            position: \"absolute\",\n            left: 0,\n            top: 0,\n            bottom: 0,\n            width: v + \"%\",\n            borderRadius: 0,\n            background: value >= 100 ? c.good : c.arc,\n          }}\n        />\n        <span\n          style={{\n            position: \"absolute\",\n            left: \"calc(\" + v + \"% - 2px)\",\n            top: -4,\n            width: 4,\n            height: 16,\n            borderRadius: 0,\n            background: c.text,\n          }}\n        />\n      </div>\n      <div style={{ ...small, marginTop: 10 }}>{note}</div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

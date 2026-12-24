@@ -1,0 +1,1168 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "3am-kit",
+  "homepage": "https://homely-methodologies-705055.framer.app",
+  "items": [
+    {
+      "name": "kit",
+      "type": "registry:lib",
+      "title": "3AM Kit styles",
+      "description": "Shared colors, type, icons and interaction styles used by the 3AM Kit components.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/lib/kit.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scramble-label",
+      "type": "registry:ui",
+      "title": "Scramble Label",
+      "description": "A mono label that resolves from random glyphs.",
+      "files": [
+        {
+          "path": "registry/3am/ui/scramble-label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "typed-line",
+      "type": "registry:ui",
+      "title": "Typed Line",
+      "description": "A line that types in behind a square caret.",
+      "files": [
+        {
+          "path": "registry/3am/ui/typed-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tick-meter",
+      "type": "registry:ui",
+      "title": "Tick Meter",
+      "description": "Usage drawn as a row of small marks.",
+      "files": [
+        {
+          "path": "registry/3am/ui/tick-meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal",
+      "type": "registry:ui",
+      "title": "Terminal",
+      "description": "A console that types out your own commands.",
+      "files": [
+        {
+          "path": "registry/3am/ui/terminal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:ui",
+      "title": "Command Menu",
+      "description": "A searchable list you can use from the keyboard.",
+      "files": [
+        {
+          "path": "registry/3am/ui/command-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "Short loops for moments of waiting.",
+      "files": [
+        {
+          "path": "registry/3am/ui/loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "branch-story",
+      "type": "registry:ui",
+      "title": "Branch Story",
+      "description": "A piece of work moving from report to release.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/branch-story.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-maker",
+      "type": "registry:ui",
+      "title": "Image Maker",
+      "description": "A picture that appears tile by tile.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/image-maker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reveal-card",
+      "type": "registry:ui",
+      "title": "Reveal Card",
+      "description": "A prize hidden behind moving slats.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/reveal-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to Confirm",
+      "description": "A slide that guards an important action.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/slide-to-confirm.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-note",
+      "type": "registry:ui",
+      "title": "Voice Note",
+      "description": "A small recorder with a moving sound line.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/voice-note.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "assistant-thread",
+      "type": "registry:ui",
+      "title": "Assistant Thread",
+      "description": "A conversation with a place to reply.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/assistant-thread.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "change-review",
+      "type": "registry:ui",
+      "title": "Change Review",
+      "description": "Edited files with the old and new line.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/change-review.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "convert-card",
+      "type": "registry:ui",
+      "title": "Convert Card",
+      "description": "Turn one currency into another.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/convert-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "price-chart",
+      "type": "registry:ui",
+      "title": "Price Chart",
+      "description": "Prices as bars or a line over three ranges.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/price-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bid-ladder",
+      "type": "registry:ui",
+      "title": "Bid Ladder",
+      "description": "Buyers and sellers, side by side.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/bid-ladder.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "watchlist",
+      "type": "registry:ui",
+      "title": "Watchlist",
+      "description": "A price list you can search, sort and save.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/watchlist.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sector-map",
+      "type": "registry:ui",
+      "title": "Sector Map",
+      "description": "Size shows weight, color shows change.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/sector-map.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "balance-card",
+      "type": "registry:ui",
+      "title": "Balance Card",
+      "description": "One balance with its recent path.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/balance-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "topic-tabs",
+      "type": "registry:ui",
+      "title": "Topic Tabs",
+      "description": "A row of topics that scrolls on small screens.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/topic-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question-market",
+      "type": "registry:ui",
+      "title": "Question Market",
+      "description": "One question with a chance for each answer.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/question-market.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "price-tape",
+      "type": "registry:ui",
+      "title": "Price Tape",
+      "description": "Prices passing in one thin row.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/price-tape.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "depth-chart",
+      "type": "registry:ui",
+      "title": "Depth Chart",
+      "description": "How many orders wait on each side.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/depth-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rising-topics",
+      "type": "registry:ui",
+      "title": "Rising Topics",
+      "description": "What people started asking about today.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/rising-topics.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "quick-poll",
+      "type": "registry:ui",
+      "title": "Quick Poll",
+      "description": "Two answers that resize with the vote.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/quick-poll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fixture-card",
+      "type": "registry:ui",
+      "title": "Fixture Card",
+      "description": "Two teams, recent form and three chances.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/fixture-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "order-ticket",
+      "type": "registry:ui",
+      "title": "Order Ticket",
+      "description": "Buy or sell with the total in view.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/order-ticket.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "side-navigation",
+      "type": "registry:ui",
+      "title": "Side Navigation",
+      "description": "Grouped pages with icons and counts.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/side-navigation.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rank-list",
+      "type": "registry:ui",
+      "title": "Rank List",
+      "description": "A top list where the row is the chart.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/rank-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "asset-summary",
+      "type": "registry:ui",
+      "title": "Asset Summary",
+      "description": "The top of a page about one thing you own.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/asset-summary.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rate-history",
+      "type": "registry:ui",
+      "title": "Rate History",
+      "description": "Two rates compared month by month.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/rate-history.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rate-curve",
+      "type": "registry:ui",
+      "title": "Rate Curve",
+      "description": "See a cost climb as demand grows.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/rate-curve.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fact-table",
+      "type": "registry:ui",
+      "title": "Fact Table",
+      "description": "Plain facts, with values you can copy.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/fact-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "backing-mix",
+      "type": "registry:ui",
+      "title": "Backing Mix",
+      "description": "What a total is made of.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/backing-mix.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "work-list",
+      "type": "registry:ui",
+      "title": "Work List",
+      "description": "A short list you can finish and add to.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/work-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "workspace-switcher",
+      "type": "registry:ui",
+      "title": "Workspace Switcher",
+      "description": "Move between teams without leaving.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/workspace-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "action-dock",
+      "type": "registry:ui",
+      "title": "Action Dock",
+      "description": "A floating row where the current action speaks up.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/action-dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sign-in-form",
+      "type": "registry:ui",
+      "title": "Sign In Form",
+      "description": "Email first, with a passkey option.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/sign-in-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "settings-menu",
+      "type": "registry:ui",
+      "title": "Settings Menu",
+      "description": "Find a setting and read what it does.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/settings-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "account-form",
+      "type": "registry:ui",
+      "title": "Account Form",
+      "description": "Edit a name and delete with care.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/account-form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cookie-notice",
+      "type": "registry:ui",
+      "title": "Cookie Notice",
+      "description": "Decline and accept carry the same weight.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/cookie-notice.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "plan-table",
+      "type": "registry:ui",
+      "title": "Plan Table",
+      "description": "Three plans, one feature per row.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/plan-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "icon-buttons",
+      "type": "registry:ui",
+      "title": "Icon Buttons",
+      "description": "Four clear actions under a balance.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/icon-buttons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "One main action with others behind it.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/split-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "status-button",
+      "type": "registry:ui",
+      "title": "Status Button",
+      "description": "A button that says what it is doing.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/status-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "note-card",
+      "type": "registry:ui",
+      "title": "Note Card",
+      "description": "A short finding with more on request.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/note-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agreement-scale",
+      "type": "registry:ui",
+      "title": "Agreement Scale",
+      "description": "A scale that grows away from the middle.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/agreement-scale.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:ui",
+      "title": "Progress Ring",
+      "description": "A ring of 48 small marks.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/progress-ring.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-line",
+      "type": "registry:ui",
+      "title": "Progress Line",
+      "description": "A bar with a clear edge and a time note.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/progress-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-dial",
+      "type": "registry:ui",
+      "title": "Progress Dial",
+      "description": "A half circle from low to high.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/progress-dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dot-grid",
+      "type": "registry:ui",
+      "title": "Dot Grid",
+      "description": "Twenty-five dots in nineteen patterns.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/dot-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "kit-button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Two weights with hover states included.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/kit-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle-row",
+      "type": "registry:ui",
+      "title": "Toggle Row",
+      "description": "A labelled switch with room for a short explanation.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/toggle-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Three choices in one compact row.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "type": "registry:ui",
+      "title": "Question",
+      "description": "An answer that opens in place.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/question.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:ui",
+      "title": "Approval Card",
+      "description": "A request someone can approve, send back or undo.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/approval-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-field",
+      "type": "registry:ui",
+      "title": "Prompt Field",
+      "description": "A writing field with an attachment you can add and remove.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/prompt-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "upload-queue",
+      "type": "registry:ui",
+      "title": "Upload Queue",
+      "description": "Three files, each with its own clear state.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/upload-queue.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "day-strip",
+      "type": "registry:ui",
+      "title": "Day Strip",
+      "description": "A five day picker that explains each choice.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/day-strip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "price-card",
+      "type": "registry:ui",
+      "title": "Price Card",
+      "description": "A plan with four features and one clear action.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/price-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "night-globe",
+      "type": "registry:ui",
+      "title": "Night Globe",
+      "description": "A turning globe that flies to the place you pick.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/night-globe.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shape-shift",
+      "type": "registry:ui",
+      "title": "Shape Shift",
+      "description": "Thousands of points that rebuild themselves into new shapes.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/shape-shift.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "hour-city",
+      "type": "registry:ui",
+      "title": "Hour City",
+      "description": "A week of activity as a small city you can turn.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/hour-city.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "solid-mark",
+      "type": "registry:ui",
+      "title": "Solid Mark",
+      "description": "A solid 3D symbol you can throw and spin.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/solid-mark.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-sky",
+      "type": "registry:ui",
+      "title": "Dither Sky",
+      "description": "A moving night sky drawn in three colors.",
+      "dependencies": [
+        "three"
+      ],
+      "devDependencies": [
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/dither-sky.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flip-clock",
+      "type": "registry:ui",
+      "title": "Flip Clock",
+      "description": "A split-flap clock with real folding digits.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/flip-clock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "split-headline",
+      "type": "registry:ui",
+      "title": "Split Headline",
+      "description": "A headline that rises letter by letter.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/split-headline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "filter-grid",
+      "type": "registry:ui",
+      "title": "Filter Grid",
+      "description": "Tiles that glide to their new place when you filter.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/filter-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "route-line",
+      "type": "registry:ui",
+      "title": "Route Line",
+      "description": "A route that draws itself from stop to stop.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/route-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "morph-icon",
+      "type": "registry:ui",
+      "title": "Morph Icon",
+      "description": "One icon that melts into the next.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/morph-icon.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnet-button",
+      "type": "registry:ui",
+      "title": "Magnet Button",
+      "description": "A button that leans toward the pointer.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/magnet-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dial-knob",
+      "type": "registry:ui",
+      "title": "Dial Knob",
+      "description": "A knob you can turn, throw and snap.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/dial-knob.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

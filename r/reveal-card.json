@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal-card",
+  "title": "Reveal Card",
+  "description": "A prize hidden behind moving slats.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/reveal-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion } from \"framer-motion\"\nimport { card, c, ease, between, button } from \"@/registry/3am/lib/kit\"\n\nexport interface RevealCardProps {\n  /** Text on the closed side. */\n  prompt?: string\n  /** What is inside. */\n  prize?: string\n  /** Small line under the prize. */\n  note?: string\n  /** Text of the button. */\n  action?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A prize hidden behind moving slats.\n *\n * Keyboard and screen readers: Works with one button, and the result is announced.\n *\n * When not to use it: Skip it for anything people paid for. Do not make them play to get it.\n *\n * @example\n * <RevealCard\n *   prompt=\"Something is behind here\"\n *   prize=\"20% off\"\n *   note=\"Your next order\"\n *   action=\"Open it\"\n * />\n */\nexport function RevealCard({\n  prompt = \"Something is behind here\",\n  prize = \"20% off\",\n  note = \"Your next order\",\n  action = \"Open it\",\n  style,\n}: RevealCardProps) {\n  const [open, setOpen] = React.useState(false)\n  return (\n    <div style={{ ...style, ...card, padding: 12 }}>\n      <div style={{ position: \"relative\", height: 190, borderRadius: 0, overflow: \"hidden\", background: c.wash, color: c.arc }}>\n        <div\n          aria-live=\"polite\"\n          style={{\n            position: \"absolute\",\n            inset: 0,\n            display: \"flex\",\n            flexDirection: \"column\",\n            alignItems: \"center\",\n            justifyContent: \"center\",\n            gap: 6,\n            visibility: open ? \"visible\" : \"hidden\",\n          }}\n        >\n          <span style={{ fontSize: 44, lineHeight: 1, fontWeight: 400, letterSpacing: \"-0.04em\" }}>{prize}</span>\n          <span>{note}</span>\n        </div>\n        <div aria-hidden style={{ position: \"absolute\", inset: 0, display: \"flex\" }}>\n          {Array.from({ length: 9 }, (_, i) => (\n            <motion.span\n              key={i}\n              initial={false}\n              animate={{ scaleY: open ? 0 : 1 }}\n              transition={{ duration: 0.55, delay: open ? Math.abs(4 - i) * 0.05 : 0, ease }}\n              style={{ flex: 1, background: i % 2 ? c.raised : c.control, transformOrigin: i % 2 ? \"top\" : \"bottom\" }}\n            />\n          ))}\n        </div>\n      </div>\n      <div style={{ ...between, padding: \"12px 4px 2px\" }}>\n        <span style={{ color: c.soft }}>{open ? \"It is yours\" : prompt}</span>\n        <button className=\"kit-btn\" type=\"button\" onClick={() => setOpen(!open)} style={button(open ? \"quiet\" : \"main\")}>\n          {open ? \"Close\" : action}\n        </button>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

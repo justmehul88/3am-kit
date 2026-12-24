@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-row",
+  "title": "Toggle Row",
+  "description": "A labelled switch with room for a short explanation.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/toggle-row.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { c, type, small, bare, label as labelStyle } from \"@/registry/3am/lib/kit\"\n\nexport interface ToggleRowProps extends Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"style\"> {\n  /** Name of the setting. */\n  label?: string\n  /** Short line under the name. */\n  note?: string\n  /** Turns it on or off from your own code. */\n  checked?: boolean\n  /** Whether it is on at the start. */\n  defaultChecked?: boolean\n  /** Runs with true or false when it changes. */\n  onCheckedChange?: (checked: boolean) => void\n  style?: React.CSSProperties\n}\n\n/** A labelled switch with room for a short explanation. */\nexport function ToggleRow({\n  label = \"Weekly summary\",\n  note = \"Sent every Monday at 9:00\",\n  checked,\n  defaultChecked = true,\n  onCheckedChange,\n  style,\n  ...props\n}: ToggleRowProps) {\n  const [inner, setInner] = React.useState(defaultChecked)\n  const on = checked ?? inner\n  const id = React.useId()\n  const flip = () => {\n    const next = !on\n    if (checked === undefined) setInner(next)\n    onCheckedChange?.(next)\n  }\n  const ease = \"cubic-bezier(.2,.8,.2,1)\"\n  return (\n    <div style={{ ...type, display: \"flex\", alignItems: \"center\", gap: 16, width: \"100%\", color: c.text, ...style }} {...props}>\n      <span style={{ flex: 1, minWidth: 0, display: \"grid\", gap: 2 }}>\n        <span id={id} style={labelStyle}>\n          {label}\n        </span>\n        <span style={small}>{note}</span>\n      </span>\n      <button\n        type=\"button\"\n        role=\"switch\"\n        aria-checked={on}\n        aria-labelledby={id}\n        onClick={flip}\n        className=\"kit-btn\"\n        style={{\n          ...bare,\n          position: \"relative\",\n          width: 44,\n          height: 26,\n          flex: \"none\",\n          background: on ? c.arc : c.control,\n          transition: `background-color .12s ${ease}`,\n        }}\n      >\n        <span\n          style={{\n            position: \"absolute\",\n            top: 3,\n            left: 3,\n            width: 20,\n            height: 20,\n            background: on ? c.ink : c.soft,\n            transform: on ? \"translateX(18px)\" : \"none\",\n            transition: `transform .12s ${ease}, background-color .12s ${ease}`,\n          }}\n        />\n      </button>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

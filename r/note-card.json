@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "note-card",
+  "title": "Note Card",
+  "description": "A short finding with more on request.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/note-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useReveal, card, c, strong, bare } from \"@/registry/3am/lib/kit\"\n\nexport interface NoteCardProps {\n  /** Heading of the note. */\n  title?: string\n  /** The part that is always visible. */\n  text?: string\n  /** The part that opens. */\n  more?: string\n  /** Text of the button that opens it. */\n  action?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A short finding with more on request.\n *\n * Keyboard and screen readers: The button says whether the note is open.\n *\n * When not to use it: Skip it to hide something people must read, such as a price or a warning.\n *\n * @example\n * <NoteCard\n *   title=\"Quiet hours work\"\n *   action=\"Read the rest\"\n * />\n */\nexport function NoteCard({\n  title = \"Quiet hours work\",\n  text = \"Teams that set two quiet hours a day finished their reviews sooner.\",\n  more = \"Most chose the first two hours of the morning, before the first meeting.\",\n  action = \"Read the rest\",\n  style,\n}: NoteCardProps) {\n  const [ref, shown] = useReveal()\n  const [open, setOpen] = React.useState(false)\n  return (\n    <div ref={ref} style={{ ...style, ...card, padding: 22 }}>\n      <svg aria-hidden viewBox=\"0 0 320 90\" style={{ display: \"block\", width: \"100%\", marginBottom: 20 }}>\n        {Array.from({ length: 33 }, (_, i) => {\n          const h = 12 + Math.abs(Math.sin(i * 0.31)) * 64\n          return (\n            <rect\n              key={i}\n              x={i * 9.8}\n              y={(90 - h) / 2}\n              width={4}\n              height={h}\n              rx={1}\n              fill={i > 12 && i < 20 ? c.arc : c.control}\n              style={{\n                transformBox: \"fill-box\",\n                transformOrigin: \"center\",\n                transform: shown ? \"none\" : \"scaleY(.06)\",\n                transition: \"transform .6s cubic-bezier(.2,.8,.2,1) \" + i * 14 + \"ms\",\n              }}\n            />\n          )\n        })}\n      </svg>\n      <div style={{ ...strong, fontSize: 18, lineHeight: \"1.35em\" }}>{title}</div>\n      <div style={{ color: c.soft, lineHeight: \"1.55em\", margin: \"8px 0 12px\" }}>\n        {text}\n        <div\n          style={{\n            display: \"grid\",\n            gridTemplateRows: open ? \"1fr\" : \"0fr\",\n            opacity: open ? 1 : 0,\n            transition: \"grid-template-rows .3s cubic-bezier(.2,.8,.2,1), opacity .3s\",\n          }}\n        >\n          <div style={{ overflow: \"hidden\", visibility: open ? \"visible\" : \"hidden\", transition: \"visibility .3s\" }}>\n            <div style={{ paddingTop: 8 }}>{more}</div>\n          </div>\n        </div>\n      </div>\n      <button\n        className=\"kit-btn\"\n        type=\"button\"\n        aria-expanded={open}\n        onClick={() => setOpen(!open)}\n        style={{ ...bare, minHeight: 32, color: c.arc }}\n      >\n        {open ? \"Show less\" : action}\n      </button>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

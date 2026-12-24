@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kit-button",
+  "title": "Button",
+  "description": "Two weights with hover states included.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/kit-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { button } from \"@/registry/3am/lib/kit\"\n\nexport interface KitButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, \"style\"> {\n  /** Text on the button. */\n  label?: string\n  /** Primary for the main action, secondary for the rest. */\n  variant?: \"primary\" | \"secondary\"\n  /** Renders a link instead of a button. */\n  href?: string\n  style?: React.CSSProperties\n}\n\n/** Two weights with hover and press states included. Named KitButton so it never overwrites your own button file. */\nexport function KitButton({\n  label = \"Browse components\",\n  variant = \"primary\",\n  href,\n  children,\n  className = \"\",\n  style,\n  ...props\n}: KitButtonProps) {\n  const css: React.CSSProperties = { ...button(variant === \"primary\" ? \"main\" : \"quiet\"), textDecoration: \"none\", ...style }\n  const content = children ?? label\n  if (href)\n    return (\n      <a href={href} className={\"kit-btn \" + className} style={css}>\n        {content}\n      </a>\n    )\n  return (\n    <button type=\"button\" className={\"kit-btn \" + className} style={css} {...props}>\n      {content}\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

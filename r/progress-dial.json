@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress-dial",
+  "title": "Progress Dial",
+  "description": "A half circle from low to high.",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/progress-dial.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { useInView, animate } from \"framer-motion\"\nimport { useStill, type, c, between, small, num } from \"@/registry/3am/lib/kit\"\n\nfunction useGrow(value: number) {\n  const still = useStill()\n  const ref = React.useRef<HTMLDivElement>(null)\n  const inView = useInView(ref, { once: true, amount: 0.5 })\n  const [v, setV] = React.useState(value)\n  React.useEffect(() => {\n    if (still) {\n      setV(value)\n      return\n    }\n    if (!inView) {\n      setV(0)\n      return\n    }\n    const a = animate(0, value, { duration: 1.2, ease: [0.2, 0.8, 0.2, 1], onUpdate: setV })\n    return () => a.stop()\n  }, [still, inView, value])\n  return [ref, v] as const\n}\n\nexport interface ProgressDialProps {\n  /** Where the needle points, in percent. */\n  value?: number\n  /** Width in pixels. */\n  size?: number\n  /** What is being measured. */\n  label?: string\n  /** Word at the left end. */\n  low?: string\n  /** Word at the right end. */\n  high?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A half circle from low to high.\n *\n * Keyboard and screen readers: Announced as a meter with your label and the value.\n *\n * When not to use it: Skip it for progress over time. A dial shows a level, not a finish line.\n *\n * @example\n * <ProgressDial\n *   value={64}\n *   size={200}\n *   label=\"Confidence\"\n *   low=\"Low\"\n * />\n */\nexport function ProgressDial({\n  value = 64,\n  size = 200,\n  label = \"Confidence\",\n  low = \"Low\",\n  high = \"High\",\n  style,\n}: ProgressDialProps) {\n  const [ref, v] = useGrow(value)\n  const len = Math.PI * 42,\n    a = Math.PI - (v / 100) * Math.PI\n  return (\n    <div\n      ref={ref}\n      role=\"meter\"\n      aria-label={label}\n      aria-valuenow={value}\n      aria-valuemin={0}\n      aria-valuemax={100}\n      style={{ ...style, ...type, width: size, color: c.text }}\n    >\n      <svg aria-hidden viewBox=\"0 0 100 54\" style={{ display: \"block\", width: \"100%\" }}>\n        <path d=\"M8 50 A42 42 0 0 1 92 50\" fill=\"none\" stroke={c.control} strokeWidth={8} />\n        <path\n          d=\"M8 50 A42 42 0 0 1 92 50\"\n          fill=\"none\"\n          stroke={c.arc}\n          strokeWidth={8}\n          strokeDasharray={(v / 100) * len + \" \" + len}\n        />\n        <line\n          x1={50 + Math.cos(a) * 22}\n          y1={50 - Math.sin(a) * 22}\n          x2={50 + Math.cos(a) * 35}\n          y2={50 - Math.sin(a) * 35}\n          stroke={c.text}\n          strokeWidth={2}\n          strokeLinecap=\"round\"\n        />\n      </svg>\n      <div style={{ ...between, ...small, marginTop: 6 }}>\n        <span>{low}</span>\n        <span style={{ ...num, color: c.text, fontWeight: 400 }}>{Math.round(v)}</span>\n        <span>{high}</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

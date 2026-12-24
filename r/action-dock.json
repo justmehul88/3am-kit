@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-dock",
+  "title": "Action Dock",
+  "description": "A floating row where the current action speaks up.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/action-dock.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { card, c, button, Icon } from \"@/registry/3am/lib/kit\"\n\nexport interface ActionDockProps {\n  /** Buttons in the dock, from left to right. */\n  items?: Array<{\n    label: string\n    icon: \"home\" | \"people\" | \"file\" | \"gear\" | \"bell\" | \"lock\" | \"chart\" | \"card\" | \"star\" | \"search\" | \"plus\" | \"mic\"\n  }>\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\nconst DEFAULT_ACTION_DOCK_ITEMS: NonNullable<ActionDockProps[\"items\"]> = [\n  { label: \"Search\", icon: \"search\" },\n  { label: \"New\", icon: \"plus\" },\n  { label: \"Files\", icon: \"file\" },\n  { label: \"Alerts\", icon: \"bell\" },\n  { label: \"Settings\", icon: \"gear\" },\n]\n\n/**\n * A floating row where the current action speaks up.\n *\n * Keyboard and screen readers: A labeled toolbar. The active button is marked as pressed, and icons keep their label for screen readers.\n *\n * When not to use it: Skip it for more than about five actions. A menu is easier to read.\n *\n * @example\n * <ActionDock\n *   items={[\n *     { label: \"Search\", icon: \"search\" },\n *     { label: \"New\", icon: \"plus\" },\n *   ]}\n * />\n */\nexport function ActionDock({ items = DEFAULT_ACTION_DOCK_ITEMS, style }: ActionDockProps) {\n  const [on, setOn] = React.useState(0)\n  return (\n    <div\n      role=\"toolbar\"\n      aria-label=\"Actions\"\n      style={{\n        ...style,\n        ...card,\n        width: \"max-content\",\n        display: \"flex\",\n        gap: 4,\n        padding: 6,\n        background: c.raised,\n        boxShadow: \"none\",\n      }}\n    >\n      {items.map((i: any, k: number) => (\n        <button\n          className=\"kit-btn\"\n          key={k}\n          type=\"button\"\n          aria-pressed={k === on}\n          aria-label={i.label}\n          onClick={() => setOn(k)}\n          style={{\n            ...button(\"quiet\"),\n            height: 44,\n            gap: 0,\n            padding: k === on ? \"0 14px\" : \"0 12px\",\n            transition:\n              \"padding .28s cubic-bezier(.2,.8,.2,1), background-color .2s cubic-bezier(.2,.8,.2,1), color .2s cubic-bezier(.2,.8,.2,1), border-color .2s cubic-bezier(.2,.8,.2,1)\",\n            background: k === on ? c.wash : \"transparent\",\n            color: k === on ? c.arc : c.soft,\n          }}\n        >\n          <Icon name={i.icon} size={18} />\n          <span\n            aria-hidden\n            style={{\n              display: \"grid\",\n              gridTemplateColumns: k === on ? \"1fr\" : \"0fr\",\n              opacity: k === on ? 1 : 0,\n              transition: \"grid-template-columns .28s cubic-bezier(.2,.8,.2,1), opacity .2s cubic-bezier(.2,.8,.2,1)\",\n            }}\n          >\n            <span style={{ overflow: \"hidden\", minWidth: 0 }}>\n              <span style={{ paddingLeft: 8 }}>{i.label}</span>\n            </span>\n          </span>\n        </button>\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
