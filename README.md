@@ -2,7 +2,7 @@
 
 Free dark interface components for Framer and React. MIT licensed.
 
-This repo has the 72 free components. There is also a paid set, **3AM Kit Pro**, with 38 more components that are not in this repo. See [what is in Pro](https://homely-methodologies-705055.framer.app/pricing).
+This repo has the 72 free components. There is also a paid set, **3AM Kit Pro**, with 38 more components that are not in this repo. See [what is in Pro](https://3amkit.framer.website/pricing).
 
 63 of the free components are Framer code components. Their source is in [`components/`](components). Copy a file into a Framer code file and it works.
 
@@ -37,7 +37,7 @@ The colors come from Framer color styles named `Page`, `Surface`, `Raised`, `Con
 | `Space.tsx` | Night Globe, Shape Shift, Hour City, Solid Mark, Dither Sky, Flip Clock |
 | `DetailsBlock.tsx`, `KitSearch.tsx`, `ProLock.tsx`, `SiteFx.tsx` | Parts of the demo website (not components) |
 
-Nine components are normal Framer layers, not code, so they are not in this repo: Button, Toggle Row, Segmented Control, Question, Approval Card, Prompt Field, Upload Queue, Day Strip and Price Card. They come with the Framer template.
+Nine components are normal Framer layers, not code, so they are not in this repo: Button, Toggle Row, Segmented Control, Question, Approval Card, Prompt Field, Upload Queue, Day Strip and Price Card. They exist only in the 3AM Kit website file, which is not for sale yet (a template is planned). Their React versions are in this repo.
 
 ## React and shadcn
 
@@ -174,7 +174,7 @@ Buttons lighten under the pointer in 240 ms and shrink to 97% while pressed (80 
 
 ## 3AM Kit Pro
 
-Pro adds 38 more components: scroll stories, AI parts, physics, 3D models, shader backgrounds, a task board, a calendar and more. You get a private repo with all 110 components, Framer and React, and every part added later. It costs $99, paid once. Details and previews are on the [pricing page](https://homely-methodologies-705055.framer.app/pricing).
+Pro adds 38 more components: scroll stories, AI parts, physics, 3D models, shader backgrounds, a task board, a calendar and more. You get a private repo with all 110 components, Framer and React, and every part added later. It costs $99, paid once. Details and previews are on the [pricing page](https://3amkit.framer.website/pricing).
 
 ## License
 
