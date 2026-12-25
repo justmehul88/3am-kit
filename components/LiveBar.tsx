@@ -1,14 +1,14 @@
 import * as React from "react"
 import { addPropertyControls } from "framer"
 
-// The small bar under a free page that is shown live on the demo website. Not a component of the kit.
+// The slim bar above a free page that is shown live on the demo website. Not a component of the kit.
 const MONO = '"JetBrains Mono", ui-monospace, monospace'
 const text = "var(--token-G8nDZuBz7, #F5F3EE)", strong = "var(--token-cjVv6gJXV, #736D61)", arc = "var(--token-iX7vfXGBH, #FFD400)", surface = "var(--token-oGuXYdZkU, #1C1B19)"
-const CSS = `.lb{display:flex;align-items:center;gap:6px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:6px;background:${surface};border:1px solid ${strong};box-shadow:0 16px 40px -12px rgba(0,0,0,.7);font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.lb a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;box-sizing:border-box;color:${text};text-decoration:none;transition:filter .2s,background-color .2s,transform .12s}
+const CSS = `.lb{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:52px;box-sizing:border-box;padding:0 clamp(8px,2vw,20px);background:${surface};border-bottom:1px solid ${strong};font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.lb a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;box-sizing:border-box;color:${text};text-decoration:none;transition:filter .2s,background-color .2s,transform .12s}
 .lb a:active{transform:scale(.97)}
 .lb .lb-main{background:${arc};color:#141412}
-.lb-name{padding:0 6px;color:var(--token-gLm_ko8kU, #C4C0B6);overflow:hidden;text-overflow:ellipsis}
+.lb-name{color:var(--token-gLm_ko8kU, #C4C0B6);overflow:hidden;text-overflow:ellipsis}
 @media(hover:hover){.lb a:hover{background:var(--token-LLjI4iQF1, #2C2A25)}.lb .lb-main:hover{background:${arc};filter:brightness(1.1)}}
 .lb a:focus-visible{outline:2px solid ${arc};outline-offset:2px}
 @media(max-width:560px){.lb-name{display:none}}`
@@ -20,7 +20,7 @@ const CSS = `.lb{display:flex;align-items:center;gap:6px;max-width:calc(100vw - 
  */
 export default function LiveBar({ name, code, back, style }: { name: string; code: string; back: string; style?: React.CSSProperties }) {
     return (
-        <div style={{ ...style, width: "100%", display: "flex", justifyContent: "center" }}>
+        <div style={{ ...style, width: "100%" }}>
             <style dangerouslySetInnerHTML={{ __html: CSS }} />
             <nav className="lb" aria-label="About this free page">
                 <a href={back}><svg aria-hidden width={14} height={14} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4}><path d="M13 8H3M7 4L3 8l4 4" /></svg>3AM Kit</a>
