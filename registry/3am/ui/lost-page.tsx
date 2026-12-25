@@ -21,6 +21,8 @@ export interface LostPageProps {
   otherHref?: string
   /** Scene. */
   scene?: string
+  /** Full. */
+  full?: boolean
   /** Extra styles for the outer box. */
   style?: React.CSSProperties
 }
@@ -40,6 +42,7 @@ export function LostPage({
   href = "/",
   otherHref = "",
   scene = "clouds",
+  full = true,
   style,
 }: LostPageProps) {
   const [ref, on] = useReveal(),
@@ -55,7 +58,7 @@ export function LostPage({
         }}
         style={{
           position: "relative",
-          minHeight: "max(100svh - 160px, 560px)",
+          minHeight: full ? "max(100svh - 160px, 560px)" : 520,
           display: "grid",
           placeItems: "center",
           textAlign: "center",

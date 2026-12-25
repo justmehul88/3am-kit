@@ -3815,6 +3815,12 @@
     "Text",
     "Address of your own picture. It replaces the drawn scene.",
     ""
+   ],
+   [
+    "full",
+    "On or off",
+    "Fills the whole screen. Turn it off inside a card or a section.",
+    "On"
    ]
   ],
   "u": "import { Countdown } from \"@/components/ui/countdown\"\n\n<Countdown\n  title=\"Opening at 3 AM\"\n  date=\"2027-03-09T03:00:00Z\"\n  action=\"Wake me\"\n/>",
@@ -3886,6 +3892,12 @@
     "Text",
     "Which scene is drawn behind it, if there is no picture.",
     "clouds"
+   ],
+   [
+    "full",
+    "On or off",
+    "Fills the whole screen. Turn it off inside a section.",
+    "On"
    ]
   ],
   "u": "import { LostPage } from \"@/components/ui/lost-page\"\n\n<LostPage\n  title=\"This page went to bed\"\n  action=\"Go home\"\n/>",

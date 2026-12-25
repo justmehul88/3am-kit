@@ -25,6 +25,8 @@ export interface CountdownProps {
   seed?: number
   /** Image. */
   image?: string
+  /** Full. */
+  full?: boolean
   /** Extra styles for the outer box. */
   style?: React.CSSProperties
 }
@@ -46,6 +48,7 @@ export function Countdown({
   scene = "moon",
   seed = 4,
   image = "",
+  full = true,
   style,
 }: CountdownProps) {
   const [ref, on] = useReveal(),
@@ -63,7 +66,7 @@ export function Countdown({
       <div
         style={{
           position: "relative",
-          minHeight: "max(100svh, 600px)",
+          minHeight: full ? "max(100svh, 600px)" : 520,
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
