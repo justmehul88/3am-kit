@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slim-footer",
+  "title": "Slim Footer",
+  "description": "One line for small sites: name, links and a live clock.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/slim-footer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { c, type, row, between, num } from \"@/registry/3am/lib/kit\"\nimport { Mark, line, words, linkOf } from \"@/registry/3am/lib/base\"\n\nexport interface SlimFooterProps {\n  /** Brand. */\n  brand?: string\n  /** Links. */\n  links?: string\n  /** City. */\n  city?: string\n  /** Zone. */\n  zone?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * One line for small sites: name, links and a live clock.\n *\n * @example\n * <SlimFooter />\n */\nexport function SlimFooter({\n  brand = \"Halfpast\",\n  links = \"Privacy, Terms, X, GitHub\",\n  city = \"Lisbon\",\n  zone = \"Europe/Lisbon\",\n  style,\n}: SlimFooterProps) {\n  const [now, setNow] = React.useState(\"\")\n  React.useEffect(() => {\n    const f = () => {\n      try {\n        setNow(new Date().toLocaleTimeString(\"en-US\", { timeZone: zone, hour: \"numeric\", minute: \"2-digit\" }))\n      } catch {\n        setNow(\"\")\n      }\n    }\n    f()\n    const t = setInterval(f, 5000)\n    return () => clearInterval(t)\n  }, [zone])\n  return (\n    <footer\n      style={{\n        ...style,\n        ...type,\n        width: \"100%\",\n        boxSizing: \"border-box\",\n        display: \"flex\",\n        flexWrap: \"wrap\",\n        alignItems: \"center\",\n        justifyContent: \"space-between\",\n        gap: \"12px 32px\",\n        padding: \"24px clamp(20px, 4%, 48px)\",\n        background: c.page,\n        borderTop: line,\n        color: c.soft,\n      }}\n    >\n      <Mark name={brand} size={18} />\n      <nav aria-label=\"Footer\" style={{ display: \"flex\", flexWrap: \"wrap\", gap: \"4px 24px\" }}>\n        {words(links).map((l) => (\n          <a key={l} {...linkOf(l).to} className=\"kp-nav\" style={{ color: c.dim, textDecoration: \"none\", padding: \"6px 0\" }}>\n            {linkOf(l).label}\n          </a>\n        ))}\n      </nav>\n      <span style={{ ...row, gap: 8, ...num }}>\n        <span style={{ width: 6, height: 6, background: c.arc, animation: \"kp-blink 2s steps(2) infinite\" }} />\n        {city} {now}\n      </span>\n    </footer>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

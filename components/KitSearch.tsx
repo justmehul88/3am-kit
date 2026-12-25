@@ -3,6 +3,16 @@ import { useIsStaticRenderer } from "framer"
 
 // Search and filters for the Components page. It hides cards that do not match, and works with the cards already on the page.
 const ROWS: [string, string, string][] = [
+    ["eclipse-hero","eclipse hero a centered headline in front of an eclipse that follows the pointer. header landing section","fx fresh light"],
+    ["simple-navbar","simple navbar logo links and a button. folds into a full menu on small screens. navigation header menu","fresh light"],
+    ["slim-footer","slim footer one line for small sites with links and a live clock. section","fresh light"],
+    ["countdown","countdown coming soon days hours and minutes that roll and one email box. launch timer waitlist","form fresh light"],
+    ["lost-page","lost page a 404 with numbers you can only read by moving a light over them. not found error","fx fresh light"],
+    ["float-field","float field a text field whose label glides up when you type. input email validation","form fresh light"],
+    ["product-card","product card the bag button slides up on hover and ticks when added. shop store ecommerce","fresh light"],
+    ["bar-chart","bar chart bars that rise in turn. the one you point at speaks up. column graph","chart fresh light"],
+    ["target-bars","target bars thin bars against a mark for goals that are nearly there. bullet progress kpi","chart fresh light"],
+    ["radar-chart","radar chart two shapes on one web to see where they differ. spider graph","chart fresh light"],
     ["scramble-label","scramble label a mono label that resolves from random glyphs. decrypt text","fx light"],
     ["typed-line","typed line a line that types in behind a square caret. typewriter","fx light"],
     ["tick-meter","tick meter usage drawn as a row of small marks.","chart light"],
@@ -89,33 +99,33 @@ const ROWS: [string, string, string][] = [
     ["voice-wave","voice wave a voice that listens thinks and speaks.","ai pro light"],
     ["agent-run","agent run an ai job step by step that asks first.","ai pro light"],
     ["context-ring","context ring shows how full an ai s memory is.","ai chart pro light"],
-    ["night-smoke","night smoke smoke that curls around the pointer. curl noise particles ogl","fx pro fresh"],
-    ["foil-card","foil card a card with rainbow foil that shifts as it tilts. holographic holo tilt ogl","3d fx pro fresh"],
-    ["light-shafts","light shafts morning light falling through a window. god rays volumetric ogl","fx pro fresh"],
-    ["ink-flow","ink flow a slow liquid background with fine lines. domain warping gradient liquid background ogl","fx pro fresh"],
-    ["spotlight-grid","spotlight grid cards lit by one light that follows the pointer. bento hover glow","fx pro fresh light"],
-    ["cursor-trail","cursor trail squares that follow the pointer and fade. mouse pointer","fx pro fresh light"],
-    ["pixel-dissolve","pixel dissolve one picture falls apart and becomes the next. pixi image transition pixi pixijs","fx pro fresh"],
-    ["night-poster","night poster a new drawn poster on every click. generative p5 p5","fx pro fresh"],
-    ["grid-wave","grid wave a wave that runs from the square you tap. anime stagger animejs","fx pro fresh"],
-    ["live-screen","live screen a 3d monitor with a terminal you can type into. crt monitor canvas texture terminal three","3d drag pro fresh"],
-    ["lottie-player","lottie player plays a lottie file on hover on scroll or always. json animation lottie web","pro fresh"],
-    ["rive-player","rive player plays your own rive file. riv animation rive","pro fresh"],
-    ["spline-scene","spline scene shows your own spline scene only when asked. embed 3d","3d pro fresh light"],
-    ["smooth-scroll","smooth scroll makes the whole page glide. lenis lenis","pro fresh"],
-    ["ascii-loader","ascii loader a picture made of letters that fills while you wait. preloader ascii text","fx pro fresh light"],
-    ["letter-depth","letter depth letters that sit near and far and drift as you scroll. parallax text","fx pro fresh light"],
-    ["toast-stack","toast stack short messages that pile up and leave by themselves. notification snackbar alert","drag pro fresh light"],
-    ["code-input","code input a field for the code from a text message. otp pin verification","form pro fresh light"],
-    ["compare-slider","compare slider two pictures and a line you drag between them. before after","drag pro fresh light"],
-    ["reorder-list","reorder list a list you sort by dragging. sortable dnd","drag pro fresh light"],
-    ["logo-drift","logo drift a row of logos that never stops. marquee ticker brands","pro fresh light"],
-    ["file-tree","file tree folders and files that open and close. folders explorer","pro fresh light"],
-    ["month-picker","month picker a calendar for one day or a first and last day. calendar date range","form pro fresh light"],
-    ["task-board","task board tasks you drag from later to done. kanban trello","drag pro fresh light"],
+    ["night-smoke","night smoke smoke that curls around the pointer. curl noise particles ogl","fx pro"],
+    ["foil-card","foil card a card with rainbow foil that shifts as it tilts. holographic holo tilt ogl","3d fx pro"],
+    ["light-shafts","light shafts morning light falling through a window. god rays volumetric ogl","fx pro"],
+    ["ink-flow","ink flow a slow liquid background with fine lines. domain warping gradient liquid background ogl","fx pro"],
+    ["spotlight-grid","spotlight grid cards lit by one light that follows the pointer. bento hover glow","fx pro light"],
+    ["cursor-trail","cursor trail squares that follow the pointer and fade. mouse pointer","fx pro light"],
+    ["pixel-dissolve","pixel dissolve one picture falls apart and becomes the next. pixi image transition pixi pixijs","fx pro"],
+    ["night-poster","night poster a new drawn poster on every click. generative p5 p5","fx pro"],
+    ["grid-wave","grid wave a wave that runs from the square you tap. anime stagger animejs","fx pro"],
+    ["live-screen","live screen a 3d monitor with a terminal you can type into. crt monitor canvas texture terminal three","3d drag pro"],
+    ["lottie-player","lottie player plays a lottie file on hover on scroll or always. json animation lottie web","pro"],
+    ["rive-player","rive player plays your own rive file. riv animation rive","pro"],
+    ["spline-scene","spline scene shows your own spline scene only when asked. embed 3d","3d pro light"],
+    ["smooth-scroll","smooth scroll makes the whole page glide. lenis lenis","pro"],
+    ["ascii-loader","ascii loader a picture made of letters that fills while you wait. preloader ascii text","fx pro light"],
+    ["letter-depth","letter depth letters that sit near and far and drift as you scroll. parallax text","fx pro light"],
+    ["toast-stack","toast stack short messages that pile up and leave by themselves. notification snackbar alert","drag pro light"],
+    ["code-input","code input a field for the code from a text message. otp pin verification","form pro light"],
+    ["compare-slider","compare slider two pictures and a line you drag between them. before after","drag pro light"],
+    ["reorder-list","reorder list a list you sort by dragging. sortable dnd","drag pro light"],
+    ["logo-drift","logo drift a row of logos that never stops. marquee ticker brands","pro light"],
+    ["file-tree","file tree folders and files that open and close. folders explorer","pro light"],
+    ["month-picker","month picker a calendar for one day or a first and last day. calendar date range","form pro light"],
+    ["task-board","task board tasks you drag from later to done. kanban trello","drag pro light"],
 ]
 const CSS_OK = () => Boolean(window.CSS?.supports?.("content-visibility", "auto"))
-const CHIPS: [string, string][] = [["", "All"], ["fresh", "New"], ["pro", "Pro"], ["3d", "3D"], ["fx", "Effects"], ["ai", "AI"], ["form", "Forms"], ["chart", "Charts"], ["drag", "Draggable"], ["light", "No extra library"]]
+const CHIPS: [string, string][] = [["", "All"], ["free", "Free"], ["fresh", "New"], ["pro", "Pro"], ["3d", "3D"], ["fx", "Effects"], ["ai", "AI"], ["form", "Forms"], ["chart", "Charts"], ["drag", "Draggable"], ["light", "No extra library"]]
 const MONO = '"JetBrains Mono", ui-monospace, monospace'
 const text = "var(--token-G8nDZuBz7, #F5F3EE)", dim = "var(--token-h9L8YjGoJ, #A19C90)", line = "var(--token-LLjI4iQF1, #2C2A25)", strong = "var(--token-cjVv6gJXV, #736D61)", arc = "var(--token-iX7vfXGBH, #FFD400)", wash = "var(--token-oVB9ZLDQF, #3A3107)", page = "var(--token-iHlTtHELG, #141412)"
 const CSS = `[data-ks-off]{display:none!important}
@@ -135,7 +145,10 @@ export default function KitSearch(props: { style?: React.CSSProperties }) {
     const isStatic = useIsStaticRenderer()
     const [q, setQ] = React.useState(""), [tag, setTag] = React.useState(""), field = React.useRef<HTMLInputElement>(null), ready = React.useRef(false)
     const words = q.toLowerCase().replace(/[^\w\s.]/g, " ").split(/\s+/).filter(Boolean)
-    const hits = ROWS.filter(([slug, w, t]) => (!tag || t.split(" ").includes(tag)) && words.every((x) => (" " + w).includes(" " + x) || slug.includes(x) || (x.length > 3 && w.includes(x)))).map((r) => r[0])
+    const hits = ROWS.filter(([slug, w, t]) => (!tag || (tag === "free" ? !t.split(" ").includes("pro") : t.split(" ").includes(tag))) && words.every((x) => (" " + w).includes(" " + x) || slug.includes(x) || (x.length > 3 && w.includes(x)))).map((r) => r[0])
+    const [more, setMore] = React.useState(0)
+    // The locked parts below listen to this field and answer with how many of them match.
+    React.useEffect(() => { const hear = (e: Event) => setMore(Number((e as CustomEvent).detail) || 0); window.addEventListener("kit-search-more", hear); const t = window.setTimeout(() => window.dispatchEvent(new CustomEvent("kit-search", { detail: q.trim() })), 120); return () => { window.clearTimeout(t); window.removeEventListener("kit-search-more", hear) } }, [q])
     const key = hits.join(), all = hits.length === ROWS.length
     React.useEffect(() => {
         const p = new URLSearchParams(window.location.search), a = p.get("q") || "", b = p.get("show") || ""
@@ -189,7 +202,7 @@ export default function KitSearch(props: { style?: React.CSSProperties }) {
                 {q && <button type="button" aria-label="Clear search" onClick={() => { setQ(""); field.current?.focus() }} style={{ appearance: "none", position: "absolute", right: 4, top: 4, width: 40, height: 40, display: "grid", placeItems: "center", background: "transparent", border: 0, color: dim, cursor: "pointer" }}><svg aria-hidden width={14} height={14} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4}><path d="M4 4l8 8M12 4l-8 8" /></svg></button>}
             </div>
             <div role="group" aria-label="Filters" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>{CHIPS.map(([k, name]) => <button key={k} type="button" className="ks-chip" aria-pressed={tag === k} onClick={() => setTag(k)} style={{ appearance: "none", height: 32, padding: "0 12px", background: tag === k ? wash : "transparent", border: "1px solid " + (tag === k ? arc : line), color: tag === k ? arc : dim, fontFamily: MONO, fontSize: 12, letterSpacing: "0.04em", textTransform: "uppercase", cursor: "pointer" }}>{name}</button>)}</div>
-            <div role="status" style={{ marginTop: 12, color: dim }}>{all ? ROWS.length + " components" : hits.length ? hits.length + " of " + ROWS.length + " components" : <span style={{ color: text }}>Nothing matches. <button type="button" onClick={clear} style={{ appearance: "none", background: "transparent", border: 0, padding: 0, color: arc, font: "inherit", cursor: "pointer" }}>Show all</button></span>}</div>
+            <div role="status" style={{ marginTop: 12, color: dim }}>{all ? ROWS.length + " components" : hits.length ? hits.length + " of " + ROWS.length + " components" : <span style={{ color: text }}>Nothing matches. <button type="button" onClick={clear} style={{ appearance: "none", background: "transparent", border: 0, padding: 0, color: arc, font: "inherit", cursor: "pointer" }}>Show all</button></span>}{q.trim() && more > 0 && <> <a href="#pro" style={{ color: arc, textDecoration: "none" }}>{more} more in Pro</a></>}</div>
         </div>
     )
 }

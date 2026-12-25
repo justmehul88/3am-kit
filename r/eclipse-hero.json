@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "eclipse-hero",
+  "title": "Eclipse Hero",
+  "description": "A centered headline in front of an eclipse that follows the pointer.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/eclipse-hero.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { c, useReveal } from \"@/registry/3am/lib/kit\"\nimport { Btn, Pic, Sect, Words, curve, mix, up, H1, lead } from \"@/registry/3am/lib/base\"\n\nconst two = { display: \"flex\", flexWrap: \"wrap\", gap: 10 } as React.CSSProperties\n\nexport interface EclipseHeroProps {\n  /** Title. */\n  title?: string\n  /** Text. */\n  text?: string\n  /** Main. */\n  main?: string\n  /** Other. */\n  other?: string\n  /** Href. */\n  href?: string\n  /** Other Href. */\n  otherHref?: string\n  /** Scene. */\n  scene?: string\n  /** Image. */\n  image?: string\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * A centered headline in front of an eclipse that follows the pointer.\n *\n * @example\n * <EclipseHero />\n */\nexport function EclipseHero({\n  title = \"Software for the hours nobody sees\",\n  text = \"Handovers, rosters and alerts for teams that work while everyone else sleeps.\",\n  main = \"Start free\",\n  other = \"See a night in the life\",\n  href = \"\",\n  otherHref = \"\",\n  scene = \"halo\",\n  image = \"\",\n  style,\n}: EclipseHeroProps) {\n  const [ref, on] = useReveal()\n  return (\n    <Sect ref={ref} data-art=\"\" pad={false} wide style={{ ...style, overflow: \"hidden\" }}>\n      <div\n        style={{\n          position: \"relative\",\n          minHeight: \"clamp(560px, 62cqw, 860px)\",\n          display: \"grid\",\n          placeItems: \"center\",\n          padding: \"clamp(80px, 9cqw, 140px) 20px\",\n          boxSizing: \"border-box\",\n          textAlign: \"center\",\n        }}\n      >\n        <div\n          style={{\n            position: \"absolute\",\n            inset: 0,\n            opacity: on ? 1 : 0,\n            transform: on ? \"none\" : \"scale(1.06)\",\n            transition: \"opacity 1.6s \" + curve + \", transform 2.2s \" + curve,\n          }}\n        >\n          <Pic image={image} scene={scene} seed={1} px={4} live ratio=\"auto\" style={{ position: \"absolute\", inset: 0 }} />\n        </div>\n        <div\n          style={{\n            position: \"absolute\",\n            inset: 0,\n            background: \"radial-gradient(closest-side, \" + mix(c.page, 80) + \" 40%, transparent)\",\n          }}\n        />\n        <div style={{ position: \"relative\", maxWidth: 860 }}>\n          <Words as=\"h1\" text={title} on={on} size={H1} />\n          <p style={{ ...lead, maxWidth: 520, margin: \"24px auto 36px\", ...up(5, on) }}>{text}</p>\n          <div style={{ ...two, justifyContent: \"center\", ...up(7, on) }}>\n            <Btn kind=\"solid\" size={50} icon=\"right\" href={href}>\n              {main}\n            </Btn>\n            <Btn kind=\"quiet\" size={50} href={otherHref} style={{ background: c.page }}>\n              {other}\n            </Btn>\n          </div>\n        </div>\n      </div>\n    </Sect>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

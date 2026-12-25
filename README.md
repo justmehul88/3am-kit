@@ -1,12 +1,28 @@
 # 3AM Kit
 
-Free dark interface components for Framer and React. MIT licensed.
+Free dark interface components, pages and a dashboard for Framer and React. MIT licensed.
 
-[Website](https://3amkit.framer.website) · [All components](https://3amkit.framer.website/components) · [Pro](https://3amkit.framer.website/pricing)
+[Website](https://3amkit.framer.website) · [All components](https://3amkit.framer.website/components) · [Pages and dashboards](https://3amkit.framer.website/pages) · [Pro](https://3amkit.framer.website/pricing)
 
-This repo has the 72 free components. There is also a paid set, **3AM Kit Pro**, with 250 more pieces that are not in this repo: components, sections, charts, dashboards and full pages. See [what is in Pro](#3am-kit-pro).
+This repo has the 85 free pieces. There is also a paid set, **3AM Kit Pro**, with 237 more pieces that are not in this repo: components, sections, charts, dashboards and full pages. See [what is in Pro](#3am-kit-pro).
 
-63 of the free components are Framer code components. Their source is in [`components/`](components). Copy a file into a Framer code file and it works.
+## New: free full pages and a dashboard
+
+| | Open it live | Name in the URL |
+| --- | --- | --- |
+| <img src="previews/project-dashboard.webp" width="260" alt="Project Dashboard"> | [Project Dashboard](https://3amkit.framer.website/live/project-dashboard) | `project-dashboard` |
+| <img src="previews/coming-soon.webp" width="260" alt="Coming Soon Page"> | [Coming Soon Page](https://3amkit.framer.website/live/coming-soon) | `coming-soon` |
+| <img src="previews/not-found.webp" width="260" alt="404 Page"> | [404 Page](https://3amkit.framer.website/live/404) | `not-found` |
+
+Ten parts are new too: Eclipse Hero, Simple Navbar, Slim Footer, Countdown, Lost Page, Float Field, Product Card, Bar Chart, Target Bars and Radar Chart. To add one to a React project:
+
+```bash
+npx shadcn@latest add https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/project-dashboard.json
+```
+
+For Framer, copy `Kit.tsx`, `Base.tsx`, `Starter.tsx` and, for the two pages, `StarterPages.tsx` into code files with the same names.
+
+76 of the free pieces are Framer code components. Their source is in [`components/`](components). Copy a file into a Framer code file and it works.
 
 ## Use a component
 
@@ -37,22 +53,26 @@ The colors come from Framer color styles named `Page`, `Surface`, `Raised`, `Con
 | `Fx.tsx` | Scramble Label, Typed Line |
 | `Timeline.tsx` | Split Headline, Filter Grid, Route Line, Morph Icon, Magnet Button, Dial Knob |
 | `Space.tsx` | Night Globe, Shape Shift, Hour City, Solid Mark, Dither Sky, Flip Clock |
-| `DetailsBlock.tsx`, `KitSearch.tsx`, `ProGallery.tsx`, `ProLock.tsx`, `SiteFx.tsx` | Parts of the demo website (not components) |
+| `Starter.tsx` | Eclipse Hero, Simple Navbar, Slim Footer, Countdown, Lost Page, Float Field, Product Card, Bar Chart, Target Bars, Radar Chart, Project Dashboard. Needs `Base.tsx` |
+| `StarterPages.tsx` | Coming Soon Page, 404 Page. Needs `Base.tsx` and `Starter.tsx` |
+| `Base.tsx` | Buttons, icons, text sizes and pictures drawn in code, for the two files above (not a component) |
+| `DetailsBlock.tsx`, `KitSearch.tsx`, `LiveBar.tsx`, `ProGallery.tsx`, `ProLock.tsx`, `SiteFx.tsx` | Parts of the demo website (not components) |
 
 Nine components are normal Framer layers, not code, so they are not in this repo: Button, Toggle Row, Segmented Control, Question, Approval Card, Prompt Field, Upload Queue, Day Strip and Price Card. They exist only in the 3AM Kit website file, which is not for sale yet (a template is planned). Their React versions are in this repo.
 
 ## React and shadcn
 
-All 72 free components also come as React, installable with the shadcn CLI. They have no Framer dependency. Run this in a project that already uses shadcn (it needs a `components.json` file):
+All 85 free pieces also come as React, installable with the shadcn CLI. They have no Framer dependency. Run this in a project that already uses shadcn (it needs a `components.json` file):
 
 ```bash
 npx shadcn@latest add https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/terminal.json
 ```
 
-Replace `terminal` with any name in the table. Each command copies one file into `components/ui`. Most also add one shared file, `lib/kit.tsx`, and `framer-motion` where it is used.
+Replace `terminal` with any name in the table. Each command copies one file into `components/ui`. Most also add one shared file, `lib/kit.tsx`, and `framer-motion` where it is used. The new pages, dashboard and site parts add `lib/base.tsx` too, and the parts they are made of.
 
 | Component | Name in the URL |
 | --- | --- |
+| 404 Page | `not-found` |
 | Account Form | `account-form` |
 | Action Dock | `action-dock` |
 | Agreement Scale | `agreement-scale` |
@@ -61,26 +81,32 @@ Replace `terminal` with any name in the table. Each command copies one file into
 | Assistant Thread | `assistant-thread` |
 | Backing Mix | `backing-mix` |
 | Balance Card | `balance-card` |
+| Bar Chart | `bar-chart` |
 | Bid Ladder | `bid-ladder` |
 | Branch Story | `branch-story` |
 | Button | `kit-button` |
 | Change Review | `change-review` |
+| Coming Soon Page | `coming-soon` |
 | Command Menu | `command-menu` |
 | Convert Card | `convert-card` |
 | Cookie Notice | `cookie-notice` |
+| Countdown | `countdown` |
 | Day Strip | `day-strip` |
 | Depth Chart | `depth-chart` |
 | Dial Knob | `dial-knob` |
 | Dither Sky | `dither-sky` |
 | Dot Grid | `dot-grid` |
+| Eclipse Hero | `eclipse-hero` |
 | Fact Table | `fact-table` |
 | Filter Grid | `filter-grid` |
 | Fixture Card | `fixture-card` |
 | Flip Clock | `flip-clock` |
+| Float Field | `float-field` |
 | Hour City | `hour-city` |
 | Icon Buttons | `icon-buttons` |
 | Image Maker | `image-maker` |
 | Loader | `loader` |
+| Lost Page | `lost-page` |
 | Magnet Button | `magnet-button` |
 | Morph Icon | `morph-icon` |
 | Night Globe | `night-globe` |
@@ -90,13 +116,16 @@ Replace `terminal` with any name in the table. Each command copies one file into
 | Price Card | `price-card` |
 | Price Chart | `price-chart` |
 | Price Tape | `price-tape` |
+| Product Card | `product-card` |
 | Progress Dial | `progress-dial` |
 | Progress Line | `progress-line` |
 | Progress Ring | `progress-ring` |
+| Project Dashboard | `project-dashboard` |
 | Prompt Field | `prompt-field` |
 | Question | `question` |
 | Question Market | `question-market` |
 | Quick Poll | `quick-poll` |
+| Radar Chart | `radar-chart` |
 | Rank List | `rank-list` |
 | Rate Curve | `rate-curve` |
 | Rate History | `rate-history` |
@@ -110,11 +139,14 @@ Replace `terminal` with any name in the table. Each command copies one file into
 | Shape Shift | `shape-shift` |
 | Side Navigation | `side-navigation` |
 | Sign In Form | `sign-in-form` |
+| Simple Navbar | `simple-navbar` |
 | Slide to Confirm | `slide-to-confirm` |
+| Slim Footer | `slim-footer` |
 | Solid Mark | `solid-mark` |
 | Split Button | `split-button` |
 | Split Headline | `split-headline` |
 | Status Button | `status-button` |
+| Target Bars | `target-bars` |
 | Terminal | `terminal` |
 | Tick Meter | `tick-meter` |
 | Toggle Row | `toggle-row` |
@@ -151,7 +183,7 @@ The colors read CSS variables and fall back to the 3AM Kit colors if you do not 
 }
 ```
 
-Six components (Scramble Label, Typed Line, Tick Meter, Terminal, Command Menu and Loader) use Tailwind classes. The other 66 use inline styles, so they work with or without Tailwind. The source is in [`registry/3am/ui`](registry/3am/ui). To rebuild the JSON after changing a file, run `npx shadcn@latest build -o r`.
+Six components (Scramble Label, Typed Line, Tick Meter, Terminal, Command Menu and Loader) use Tailwind classes. The other 79 use inline styles, so they work with or without Tailwind. The source is in [`registry/3am/ui`](registry/3am/ui). To rebuild the JSON after changing a file, run `npx shadcn@latest build -o r`.
 
 ## Details
 
@@ -176,22 +208,22 @@ Buttons lighten under the pointer in 240 ms and shrink to 97% while pressed (80 
 
 ## 3AM Kit Pro
 
-Pro is for building a whole website, not only single parts. It has everything in this repo plus 250 more pieces in the same style.
+Pro is for building a whole website, not only single parts. It has everything in this repo plus 237 more pieces in the same style.
 
 ![Four landing and shop pages, a magazine page and three dashboards from 3AM Kit Pro](brand/pro-pages.jpg)
 
 | In Pro only | How many |
 | --- | --- |
 | Components with motion, 3D and AI looks | 38 |
-| Forms and app basics | 47 |
-| Cards | 24 |
-| Website sections: heroes, navbars, footers, pricing, reviews and more | 50 |
-| Page blocks: checkout, cart, article, job list and more | 14 |
+| Forms and app basics | 46 |
+| Cards | 23 |
+| Website sections: heroes, navbars, footers, pricing, reviews and more | 47 |
+| Page blocks: checkout, cart, article, job list and more | 12 |
 | Layouts | 7 |
 | Tables | 12 |
-| Charts | 18 |
-| Dashboards | 10 |
-| Full pages | 30 |
+| Charts | 15 |
+| Dashboards | 9 |
+| Full pages | 28 |
 
 ![Twelve parts from 3AM Kit Pro: a hero, charts, cards, a table and a color picker](brand/pro-parts.jpg)
 

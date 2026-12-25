@@ -1163,6 +1163,235 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "base",
+      "type": "registry:lib",
+      "title": "3AM Kit site base",
+      "description": "Buttons, icons, text sizes and pictures drawn in code, used by the free site parts.",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/lib/base.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-hero",
+      "type": "registry:ui",
+      "title": "Eclipse Hero",
+      "description": "A centered headline in front of an eclipse that follows the pointer.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/eclipse-hero.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "simple-navbar",
+      "type": "registry:ui",
+      "title": "Simple Navbar",
+      "description": "Logo, links and a button. Folds into a full menu on small screens.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/simple-navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slim-footer",
+      "type": "registry:ui",
+      "title": "Slim Footer",
+      "description": "One line for small sites: name, links and a live clock.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/slim-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "countdown",
+      "type": "registry:ui",
+      "title": "Countdown",
+      "description": "Coming soon: days, hours and minutes that roll, and one email box.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/countdown.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "lost-page",
+      "type": "registry:ui",
+      "title": "Lost Page",
+      "description": "A 404 with numbers you can only read by moving a light over them.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/lost-page.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "float-field",
+      "type": "registry:ui",
+      "title": "Float Field",
+      "description": "A text field whose label glides up when you type, with a calm error line.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/float-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "Product Card",
+      "description": "The bag button slides up on hover and ticks when added.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/product-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "Bars that rise in turn. The one you point at speaks up.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/bar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "target-bars",
+      "type": "registry:ui",
+      "title": "Target Bars",
+      "description": "Thin bars against a mark, for goals that are nearly there.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/target-bars.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:ui",
+      "title": "Radar Chart",
+      "description": "Two shapes on one web, to see where they differ.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/radar-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "project-dashboard",
+      "type": "registry:ui",
+      "title": "Project Dashboard",
+      "description": "A timeline of work with a line for today, and who has too much.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/bar-chart.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/target-bars.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/radar-chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/ui/project-dashboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "coming-soon",
+      "type": "registry:component",
+      "title": "Coming Soon Page",
+      "description": "A finished launch page with a countdown and one email box.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/countdown.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/pages/coming-soon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "not-found",
+      "type": "registry:component",
+      "title": "404 Page",
+      "description": "A finished 404 page with a navbar, a hidden number and a footer.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/simple-navbar.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/lost-page.json",
+        "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/slim-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/3am/pages/not-found.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

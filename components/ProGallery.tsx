@@ -3,7 +3,8 @@ import { createPortal } from "react-dom"
 import { addPropertyControls, useIsStaticRenderer } from "framer"
 import { useStill } from "./Kit.tsx"
 
-// Pictures and short clips of the Pro pieces. It never loads the pieces themselves.
+// Pictures and short clips of the kit. Free pieces link to their own page. Locked ones open a large picture with the buy button.
+// It never loads the locked pieces themselves.
 // One line per piece: name in the address, name, short line, group.
 const ROWS = `landing-saas|Landing page for software|A finished page made of 11 blocks.|Pages
 finance-dashboard|Finance Dashboard|Money in, money out, the runway ahead and bills to chase.|Dashboards
@@ -257,6 +258,10 @@ not-found|404 page|A finished page made of 3 blocks.|Pages
 coming-soon|Coming soon|A finished page in one block.|Pages`
     .split("\n")
     .map((r) => { const [slug, name, line, group] = r.split("|"); return { slug, name, line, group } })
+const FREE = new Set("project-dashboard coming-soon not-found eclipse-hero simple-navbar slim-footer countdown lost-page float-field product-card bar-chart target-bars radar-chart".split(" "))
+const LIVE: Record<string, string> = { "project-dashboard": "/live/project-dashboard", "coming-soon": "/live/coming-soon", "not-found": "/live/404" }
+const LOCKED = ROWS.filter((r) => !FREE.has(r.slug))
+const SCOPES: Record<string, (r: Row) => boolean> = { Everything: () => true, Pages: (r) => r.group === "Pages" || r.group === "Dashboards", Parts: (r) => !/^(Pages|Dashboards|Motion)$/.test(r.group) }
 const GROUPS: [string, string][] = [["", "All"], ["Pages", "Pages"], ["Dashboards", "Dashboards"], ["Sections", "Sections"], ["Blocks", "Page blocks"], ["Cards", "Cards"], ["Forms", "Forms and basics"], ["Tables", "Tables"], ["Charts", "Charts"], ["Layouts", "Layouts"], ["Motion", "Motion, 3D and AI"]]
 type Row = (typeof ROWS)[number]
 const MONO = '"JetBrains Mono", ui-monospace, monospace', SANS = '"Inter Display", "Inter", sans-serif'
@@ -268,31 +273,34 @@ const CSS = `.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax
 .pg-clip{background:${surface}}
 .pg-clip img,.pg-clip video{object-fit:contain;object-position:50% 50%}
 .pg-tall img{transition:object-position 1.2s cubic-bezier(.3,0,.2,1)}
+.pg-veil{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(20,20,18,.22) 0 8px,rgba(20,20,18,.42) 8px 16px);transition:opacity .3s}
+.pg-key{width:44px;height:44px;display:grid;place-items:center;background:rgba(20,20,18,.86);border:1px solid ${arc};color:${arc};transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pg-link{color:${text};text-decoration:none;border-bottom:1px solid ${strong};font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 0;transition:color .2s,border-color .2s}
 .pg-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;box-sizing:border-box;background:transparent;border:1px solid ${strong};color:${text};text-decoration:none;font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:filter .2s,border-color .2s,transform .12s}
 .pg-main{background:${arc};border-color:${arc};color:#141412}
 .pg-btn:active{transform:scale(.97)}
 .pg-chip{appearance:none;height:32px;padding:0 12px;background:transparent;border:1px solid ${line};color:${dim};font-family:${MONO};font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:color .2s,border-color .2s,background-color .2s}
 .pg-chip[aria-pressed=true]{background:${wash};border-color:${arc};color:${arc}}
 .pg input::placeholder{color:${dim}}.pg input::-webkit-search-cancel-button{display:none}
-@media(hover:hover){.pg-card:hover .pg-pic{border-color:${strong}}.pg-tall:hover img{object-position:50% 100%;transition:object-position 6s cubic-bezier(.4,0,.4,1)}.pg-btn:hover{border-color:${text}}.pg-main:hover{filter:brightness(1.1);border-color:${arc}}.pg-chip:hover{border-color:${strong};color:${text}}.pg-chip[aria-pressed=true]:hover{border-color:${arc};color:${arc}}}
-.pg-card:focus-visible,.pg-btn:focus-visible,.pg-chip:focus-visible,.pg-x:focus-visible,.pg input:focus-visible,.pg-view:focus-visible{outline:2px solid ${arc};outline-offset:2px}
+@media(hover:hover){.pg-card:hover .pg-pic{border-color:${strong}}.pg-card:hover .pg-veil{opacity:0}.pg-link:hover{color:${arc};border-color:${arc}}.pg-tall:hover img{object-position:50% 100%;transition:object-position 6s cubic-bezier(.4,0,.4,1)}.pg-btn:hover{border-color:${text}}.pg-main:hover{filter:brightness(1.1);border-color:${arc}}.pg-chip:hover{border-color:${strong};color:${text}}.pg-chip[aria-pressed=true]:hover{border-color:${arc};color:${arc}}}
+.pg-link:focus-visible,.pg-card:focus-visible,.pg-btn:focus-visible,.pg-chip:focus-visible,.pg-x:focus-visible,.pg input:focus-visible,.pg-view:focus-visible{outline:2px solid ${arc};outline-offset:2px}
 @keyframes pg-in{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes pg-fade{from{opacity:0}to{opacity:1}}
 .pg-new{animation:pg-in .4s cubic-bezier(.2,.8,.2,1) both}
-@media(prefers-reduced-motion:reduce){.pg-new,.pg-pop,.pg-bg{animation:none!important}.pg-clip{background:${surface}}
-.pg-clip img,.pg-clip video{object-fit:contain;object-position:50% 50%}
-.pg-tall img{transition:none!important}}`
-type Props = { mode: "Full" | "Strip"; picks: string; start: number; base: string; clips: string; buyUrl: string; proUrl: string; price: string; style?: React.CSSProperties }
+@media(prefers-reduced-motion:reduce){.pg-new,.pg-pop,.pg-bg{animation:none!important}.pg-tall img,.pg-veil{transition:none!important}}`
+type Props = { mode: "Full" | "Strip"; scope: "Everything" | "Pages" | "Parts"; more: string; picks: string; start: number; base: string; clips: string; buyUrl: string; proUrl: string; price: string; style?: React.CSSProperties }
 const tall = (r: Row) => r.group === "Pages" || r.group === "Dashboards"
+const Lock = () => <svg aria-hidden width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="square"><rect x="5" y="11" width="14" height="9" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
 const label = (g: string) => (GROUPS.find((x) => x[0] === g) || ["", ""])[1]
 
 function Pic({ r, p, live }: { r: Row; p: Props; live: boolean }) {
-    const [on, setOn] = React.useState(false), clip = r.group === "Motion"
+    const [on, setOn] = React.useState(false), clip = r.group === "Motion", free = FREE.has(r.slug)
     return (
         <div className={"pg-pic" + (tall(r) ? " pg-tall" : clip ? " pg-clip" : "")} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(true)} onPointerLeave={() => setOn(false)}>
             <img src={clip ? p.clips + r.slug + ".jpg" : p.base + r.slug + ".webp"} alt="" loading="lazy" decoding="async" draggable={false} />
             {clip && live && on && <video src={p.clips + r.slug + ".mp4"} autoPlay muted loop playsInline aria-hidden />}
-            <span style={{ position: "absolute", left: 8, bottom: 8, fontFamily: MONO, fontSize: 11, lineHeight: "16px", letterSpacing: ".06em", textTransform: "uppercase", color: soft, background: page, border: "1px solid " + line, padding: "1px 6px" }}>Pro</span>
+            {!free && <span className="pg-veil" aria-hidden><span className="pg-key"><Lock /></span></span>}
+            <span style={{ position: "absolute", left: 8, bottom: 8, fontFamily: MONO, fontSize: 11, lineHeight: "16px", letterSpacing: ".06em", textTransform: "uppercase", color: free ? "#141412" : soft, background: free ? arc : page, border: "1px solid " + (free ? arc : line), padding: "1px 6px" }}>{free ? "Free" : "Pro"}</span>
         </div>
     )
 }
@@ -330,6 +338,7 @@ function Viewer({ list, at, go, close, p }: { list: Row[]; at: number; go: (i: n
                     <div style={{ flex: "1 1 260px", minWidth: 0 }}>
                         <h2 id="pg-title" style={{ margin: 0, fontWeight: 500, fontSize: 18, lineHeight: "24px", letterSpacing: "-0.02em", color: text }}>{r.name}</h2>
                         <p style={{ margin: "2px 0 0", color: soft }}>{r.line}</p>
+                        <p style={{ margin: "8px 0 0", display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: dim }}><svg aria-hidden width={14} height={14} viewBox="0 0 24 24" fill="none" stroke={arc} strokeWidth={2}><rect x="5" y="11" width="14" height="9" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>Locked. The code comes with Pro, in a private GitHub repo.</p>
                     </div>
                     <div style={{ display: "flex", gap: 8 }}>
                         {list.length > 1 && arrow(-1, "Previous piece")}
@@ -350,14 +359,26 @@ function Viewer({ list, at, go, close, p }: { list: Row[]; at: number; go: (i: n
  * @framerIntrinsicWidth 1120
  */
 export default function ProGallery(props: Props) {
-    const { mode, picks, start, proUrl, style } = props
+    const { mode, scope, more, picks, start, proUrl, style } = props
     const isStatic = useIsStaticRenderer(), full = mode === "Full"
+    const pool = React.useMemo(() => LOCKED.filter(SCOPES[scope] || SCOPES.Everything), [scope])
     const [g, setG] = React.useState(""), [q, setQ] = React.useState(""), [n, setN] = React.useState(start), [open, setOpen] = React.useState(-1), first = React.useRef(0)
     const list = React.useMemo(() => {
         if (!full) return picks.split(",").map((s) => ROWS.find((r) => r.slug === s.trim())).filter(Boolean) as Row[]
         const words = q.toLowerCase().split(/\s+/).filter(Boolean)
-        return ROWS.filter((r) => (!g || r.group === g) && words.every((w) => (r.name + " " + r.line + " " + label(r.group)).toLowerCase().includes(w)))
-    }, [full, picks, g, q])
+        return pool.filter((r) => (!g || r.group === g) && words.every((w) => (r.name + " " + r.line + " " + label(r.group)).toLowerCase().includes(w)))
+    }, [full, picks, g, q, pool])
+    // The big search field on the Components page also searches the locked parts here.
+    React.useEffect(() => {
+        if (!full || scope !== "Parts") return
+        const hear = (e: Event) => { const v = String((e as CustomEvent).detail || ""); setQ(v); setG(""); setN(start); first.current = 0; const w = v.toLowerCase().split(/\s+/).filter(Boolean); window.dispatchEvent(new CustomEvent("kit-search-more", { detail: w.length ? pool.filter((r) => w.every((x) => (r.name + " " + r.line + " " + label(r.group)).toLowerCase().includes(x))).length : 0 })) }
+        window.addEventListener("kit-search", hear)
+        return () => window.removeEventListener("kit-search", hear)
+    }, [full, scope, pool, start])
+    // ?see=name opens one piece, so a single locked piece can be shared as a link.
+    React.useEffect(() => { if (!full) return; const i = pool.findIndex((r) => r.slug === new URLSearchParams(window.location.search).get("see")); if (i >= 0) setOpen(i) }, [])
+    const seen = open >= 0 ? list[open]?.slug : "", was = React.useRef(false)
+    React.useEffect(() => { if (!full || (!seen && !was.current)) return; was.current = true; const u = new URL(window.location.href); seen ? u.searchParams.set("see", seen) : u.searchParams.delete("see"); window.history.replaceState(window.history.state, "", u) }, [seen, full])
     const shown = full ? list.slice(0, n) : list
     const pick = (k: string) => { setG(k); setN(start); first.current = 0 }
     const go = (i: number) => setOpen((i + list.length) % list.length)
@@ -368,14 +389,21 @@ export default function ProGallery(props: Props) {
                 <div role="search" style={{ marginBottom: 24 }}>
                     <div style={{ position: "relative" }}>
                         <svg aria-hidden width={16} height={16} viewBox="0 0 16 16" fill="none" stroke={dim} strokeWidth={1.4} style={{ position: "absolute", left: 14, top: 16 }}><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM11 11l3 3" /></svg>
-                        <input type="search" aria-label="Search Pro pieces" placeholder="Search Pro pieces" value={q} maxLength={60} onChange={(e) => { setQ(e.target.value); setN(start); first.current = 0 }} onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} style={{ appearance: "none", boxSizing: "border-box", width: "100%", height: 48, padding: "0 16px 0 42px", background: page, border: "1px solid " + strong, borderRadius: 0, color: text, font: "inherit", fontSize: 16 }} />
+                        <input type="search" aria-label="Search locked pieces" placeholder="Search locked pieces" value={q} maxLength={60} onChange={(e) => { setQ(e.target.value); setN(start); first.current = 0 }} onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} style={{ appearance: "none", boxSizing: "border-box", width: "100%", height: 48, padding: "0 16px 0 42px", background: page, border: "1px solid " + strong, borderRadius: 0, color: text, font: "inherit", fontSize: 16 }} />
                     </div>
-                    <div role="group" aria-label="Groups" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>{GROUPS.map(([k, name]) => <button key={k} type="button" className="pg-chip" aria-pressed={g === k} onClick={() => pick(k)}>{name} {k ? ROWS.filter((r) => r.group === k).length : ROWS.length}</button>)}</div>
-                    <div role="status" style={{ marginTop: 12, color: dim }}>{list.length ? (list.length === 1 ? "1 piece" : list.length + " pieces") : <span style={{ color: text }}>Nothing matches. <button type="button" onClick={() => { setQ(""); pick("") }} style={{ appearance: "none", background: "transparent", border: 0, padding: 0, color: arc, font: "inherit", cursor: "pointer" }}>Show all</button></span>}</div>
+                    <div role="group" aria-label="Groups" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 10 }}>{GROUPS.filter(([k]) => !k || pool.some((r) => r.group === k)).map(([k, name]) => <button key={k} type="button" className="pg-chip" aria-pressed={g === k} onClick={() => pick(k)}>{name} {k ? pool.filter((r) => r.group === k).length : pool.length}</button>)}</div>
+                    <div role="status" style={{ marginTop: 12, color: dim }}>{list.length ? (list.length === 1 ? "1 locked piece" : list.length + " locked pieces") : <span style={{ color: text }}>Nothing matches. <button type="button" onClick={() => { setQ(""); pick("") }} style={{ appearance: "none", background: "transparent", border: 0, padding: 0, color: arc, font: "inherit", cursor: "pointer" }}>Show all</button></span>}</div>
                 </div>
             )}
             <div className="pg-grid">
-                {shown.map((r, i) => (
+                {shown.map((r, i) => FREE.has(r.slug) ? (
+                    <div key={r.slug}>
+                        <a className="pg-card" href={LIVE[r.slug] || "/components/" + r.slug} aria-label={r.name + (LIVE[r.slug] ? ", free. Opens it live." : ", free. Opens its details.")}><Pic r={r} p={props} live={!isStatic} /></a>
+                        <span style={{ display: "block", marginTop: 10, color: text }}>{r.name}</span>
+                        <span style={{ display: "block", color: dim, fontSize: 13 }}>{r.line}</span>
+                        <span style={{ display: "flex", gap: 18, marginTop: 8 }}>{LIVE[r.slug] && <a className="pg-link" href={LIVE[r.slug]}>Open live</a>}<a className="pg-link" href={"/components/" + r.slug}>Get the code</a></span>
+                    </div>
+                ) : (
                     <button key={r.slug} type="button" className={"pg-card" + (i >= first.current && first.current > 0 ? " pg-new" : "")} aria-haspopup="dialog" onClick={() => !isStatic && setOpen(i)} style={i >= first.current && first.current > 0 ? { animationDelay: Math.min(i - first.current, 12) * 35 + "ms" } : undefined}>
                         <Pic r={r} p={props} live={!isStatic} />
                         <span style={{ display: "block", marginTop: 10, color: text }}>{r.name}</span>
@@ -384,14 +412,16 @@ export default function ProGallery(props: Props) {
                 ))}
             </div>
             {full && shown.length < list.length && <div style={{ marginTop: 32, display: "flex", justifyContent: "center" }}><button type="button" className="pg-btn" onClick={() => { first.current = shown.length; setN(n + 24) }}>Show {Math.min(24, list.length - shown.length)} more</button></div>}
-            {!full && <div style={{ marginTop: 32 }}><a className="pg-btn" href={proUrl}>See everything in Pro</a></div>}
-            {open >= 0 && list[open] && !isStatic && <Viewer list={list} at={open} go={go} close={() => setOpen(-1)} p={props} />}
+            {!full && more && <div style={{ marginTop: 32 }}><a className="pg-btn" href={proUrl}>{more}</a></div>}
+            {open >= 0 && list[open] && !isStatic && <Viewer list={full ? list : list.filter((r) => !FREE.has(r.slug))} at={full ? open : list.filter((r) => !FREE.has(r.slug)).indexOf(list[open])} go={full ? go : (i) => { const l = list.filter((r) => !FREE.has(r.slug)); setOpen(list.indexOf(l[(i + l.length) % l.length])) }} close={() => setOpen(-1)} p={props} />}
         </div>
     )
 }
-ProGallery.defaultProps = {"mode": "Full", "picks": "landing-saas, finance-dashboard, shop-product, landing-event, analytics-dashboard, blog-magazine", "start": 12, "base": "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@66ce5296ce332e4742222f788aee70da0d295622/previews/", "clips": "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@66ce5296ce332e4742222f788aee70da0d295622/previews/", "buyUrl": "https://buy.polar.sh/polar_cl_A7qEnALMXEs9XH9p4RtTWUNmKooJLNPiLLrKj0glUZ0", "proUrl": "/pricing", "price": "$99"}
+ProGallery.defaultProps = {"mode": "Full", "scope": "Everything", "more": "See everything in Pro", "picks": "landing-saas, finance-dashboard, shop-product, landing-event, analytics-dashboard, blog-magazine", "start": 12, "base": "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@66ce5296ce332e4742222f788aee70da0d295622/previews/", "clips": "https://cdn.jsdelivr.net/gh/justmehul88/3am-kit@66ce5296ce332e4742222f788aee70da0d295622/previews/", "buyUrl": "https://buy.polar.sh/polar_cl_A7qEnALMXEs9XH9p4RtTWUNmKooJLNPiLLrKj0glUZ0", "proUrl": "/pricing", "price": "$99"}
 addPropertyControls(ProGallery, {
     mode: { type: "enum" as any, title: "Layout", options: ["Full", "Strip"], defaultValue: "Full", description: "Full has search, filters and every piece. Strip shows only your picks and a link." } as any,
+    scope: { type: "enum" as any, title: "Show", options: ["Everything", "Pages", "Parts"], defaultValue: "Everything", hidden: (p: any) => p.mode !== "Full", description: "Which locked pieces to list. Pages also has the dashboards." } as any,
+    more: { type: "string" as any, title: "Link text", defaultValue: "See everything in Pro", hidden: (p: any) => p.mode === "Full", description: "Leave empty to hide the link." } as any,
     picks: { type: "string" as any, title: "Picks", displayTextArea: true, defaultValue: "landing-saas, finance-dashboard, shop-product, landing-event, analytics-dashboard, blog-magazine", hidden: (p: any) => p.mode === "Full", description: "Names in the address, with commas between them." } as any,
     start: { type: "number" as any, title: "Show first", min: 3, max: 60, step: 3, defaultValue: 12, hidden: (p: any) => p.mode !== "Full" } as any,
     price: { type: "string" as any, title: "Price", defaultValue: "$99" } as any,

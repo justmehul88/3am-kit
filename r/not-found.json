@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "not-found",
+  "title": "404 Page",
+  "description": "A finished 404 page with a navbar, a hidden number and a footer.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/simple-navbar.json",
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/lost-page.json",
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/slim-footer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/pages/not-found.tsx",
+      "content": "import { SimpleNavbar } from \"@/registry/3am/ui/simple-navbar\"\nimport { LostPage } from \"@/registry/3am/ui/lost-page\"\nimport { SlimFooter } from \"@/registry/3am/ui/slim-footer\"\n\n/** 404. Every word can be changed here. */\nexport default function NotFoundScreen() {\n  return (\n    <main style={{ background: \"var(--kit-page, #141412)\" }}>\n      <SimpleNavbar brand={\"Halfpast\"} links={\"Product, Teams, Pricing, Field notes\"} action={\"Start free\"} />\n      <LostPage />\n      <SlimFooter />\n    </main>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

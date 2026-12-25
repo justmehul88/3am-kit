@@ -3569,5 +3569,724 @@
     "Rate Curve"
    ]
   ]
+ },
+ "eclipse-hero": {
+  "n": "EclipseHero",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Main headline.",
+    "Software for the hours nobody sees"
+   ],
+   [
+    "text",
+    "Text",
+    "One or two lines under it.",
+    "Handovers, rosters and alerts for teams t…"
+   ],
+   [
+    "main",
+    "Text",
+    "Text of the yellow button.",
+    "Start free"
+   ],
+   [
+    "other",
+    "Text",
+    "Text of the second button. Empty hides it.",
+    "See a night in the life"
+   ],
+   [
+    "href",
+    "Text",
+    "Where the yellow button goes.",
+    ""
+   ],
+   [
+    "otherHref",
+    "Text",
+    "Where the second button goes.",
+    ""
+   ],
+   [
+    "scene",
+    "Text",
+    "Which scene is drawn behind it, if there is no picture.",
+    "halo"
+   ],
+   [
+    "image",
+    "Text",
+    "Address of your own picture. It replaces the drawn scene.",
+    ""
+   ]
+  ],
+  "u": "import { EclipseHero } from \"@/components/ui/eclipse-hero\"\n\n<EclipseHero\n  title=\"Software for the hours nobody sees\"\n  main=\"Start free\"\n  href=\"/signup\"\n/>",
+  "a": "The headline is a real heading and both buttons are links when you give them an address. The drawing is hidden from screen readers.",
+  "v": "Skip it when the product itself should be the first thing people see.",
+  "l": [],
+  "r": [
+   [
+    "simple-navbar",
+    "Simple Navbar"
+   ],
+   [
+    "slim-footer",
+    "Slim Footer"
+   ],
+   [
+    "dither-sky",
+    "Dither Sky"
+   ]
+  ]
+ },
+ "simple-navbar": {
+  "n": "SimpleNavbar",
+  "p": [
+   [
+    "brand",
+    "Text",
+    "Name next to the mark.",
+    "Halfpast"
+   ],
+   [
+    "links",
+    "Text",
+    "Link names, with commas between them. Add an address after a name: Pricing /pricing.",
+    "Product, Teams, Pricing, Field notes"
+   ],
+   [
+    "login",
+    "Text",
+    "Text of the quiet link. Empty hides it.",
+    "Log in"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the yellow button.",
+    "Start free"
+   ],
+   [
+    "home",
+    "Text",
+    "Where the name goes.",
+    "/"
+   ],
+   [
+    "loginHref",
+    "Text",
+    "Where the quiet link goes.",
+    ""
+   ],
+   [
+    "href",
+    "Text",
+    "Where the yellow button goes.",
+    ""
+   ]
+  ],
+  "u": "import { SimpleNavbar } from \"@/components/ui/simple-navbar\"\n\n<SimpleNavbar\n  brand=\"Halfpast\"\n  links=\"Product /product, Pricing /pricing\"\n  action=\"Start free\"\n/>",
+  "a": "The menu button says whether the menu is open.",
+  "v": "Skip it when you have more than six links. A menu with groups is easier to scan.",
+  "l": [],
+  "r": [
+   [
+    "eclipse-hero",
+    "Eclipse Hero"
+   ],
+   [
+    "slim-footer",
+    "Slim Footer"
+   ],
+   [
+    "side-navigation",
+    "Side Navigation"
+   ]
+  ]
+ },
+ "slim-footer": {
+  "n": "SlimFooter",
+  "p": [
+   [
+    "brand",
+    "Text",
+    "Name next to the mark.",
+    "Halfpast"
+   ],
+   [
+    "links",
+    "Text",
+    "Link names, with commas between them. Add an address after a name: Terms /terms.",
+    "Privacy, Terms, X, GitHub"
+   ],
+   [
+    "city",
+    "Text",
+    "City shown next to the time.",
+    "Lisbon"
+   ],
+   [
+    "zone",
+    "Text",
+    "Time zone of that city.",
+    "Europe/Lisbon"
+   ]
+  ],
+  "u": "import { SlimFooter } from \"@/components/ui/slim-footer\"\n\n<SlimFooter\n  brand=\"Halfpast\"\n  links=\"Privacy /privacy, Terms /terms\"\n  city=\"Lisbon\"\n  zone=\"Europe/Lisbon\"\n/>",
+  "a": "It is a real footer landmark, so people can jump to it.",
+  "v": "Skip it when you have many links to show.",
+  "l": [],
+  "r": [
+   [
+    "simple-navbar",
+    "Simple Navbar"
+   ],
+   [
+    "lost-page",
+    "Lost Page"
+   ],
+   [
+    "flip-clock",
+    "Flip Clock"
+   ]
+  ]
+ },
+ "countdown": {
+  "n": "Countdown",
+  "p": [
+   [
+    "brand",
+    "Text",
+    "Name at the top.",
+    "Halfpast"
+   ],
+   [
+    "title",
+    "Text",
+    "Main line.",
+    "Opening at 3 AM"
+   ],
+   [
+    "text",
+    "Text",
+    "Line under it.",
+    "Leave your email. We will wake you, gently."
+   ],
+   [
+    "date",
+    "Text",
+    "The moment it counts to, as a full date and time.",
+    "2027-03-09T03:00:00Z"
+   ],
+   [
+    "hint",
+    "Text",
+    "Grey text in the email field.",
+    "Your email"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the button.",
+    "Wake me"
+   ],
+   [
+    "done",
+    "Text",
+    "Shown after someone sends an email.",
+    "Good night. We will write."
+   ],
+   [
+    "scene",
+    "Text",
+    "Which scene is drawn behind it, if there is no picture.",
+    "moon"
+   ],
+   [
+    "seed",
+    "Number",
+    "Any number. Changes the drawing.",
+    "4"
+   ],
+   [
+    "image",
+    "Text",
+    "Address of your own picture. It replaces the drawn scene.",
+    ""
+   ]
+  ],
+  "u": "import { Countdown } from \"@/components/ui/countdown\"\n\n<Countdown\n  title=\"Opening at 3 AM\"\n  date=\"2027-03-09T03:00:00Z\"\n  action=\"Wake me\"\n/>",
+  "a": "The email field has a label and the thank-you line is read out.",
+  "v": "Skip it when you do not have a date yet. A made-up one costs trust.",
+  "l": [],
+  "r": [
+   [
+    "coming-soon",
+    "Coming Soon Page"
+   ],
+   [
+    "flip-clock",
+    "Flip Clock"
+   ],
+   [
+    "float-field",
+    "Float Field"
+   ]
+  ]
+ },
+ "lost-page": {
+  "n": "LostPage",
+  "p": [
+   [
+    "code",
+    "Text",
+    "The large number.",
+    "404"
+   ],
+   [
+    "title",
+    "Text",
+    "Line under it.",
+    "This page went to bed"
+   ],
+   [
+    "text",
+    "Text",
+    "What to do next.",
+    "The link is old, or we moved something. T…"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the yellow button.",
+    "Go home"
+   ],
+   [
+    "other",
+    "Text",
+    "Text of the second button. Empty hides it.",
+    "Tell us"
+   ],
+   [
+    "href",
+    "Text",
+    "Where the yellow button goes.",
+    "/"
+   ],
+   [
+    "otherHref",
+    "Text",
+    "Where the second button goes.",
+    ""
+   ],
+   [
+    "scene",
+    "Text",
+    "Which scene is drawn behind it, if there is no picture.",
+    "clouds"
+   ]
+  ],
+  "u": "import { LostPage } from \"@/components/ui/lost-page\"\n\n<LostPage\n  title=\"This page went to bed\"\n  action=\"Go home\"\n/>",
+  "a": "The title is a real heading, so the page makes sense without the light.",
+  "v": "Skip it inside an app. A short message in place is faster to get past.",
+  "l": [],
+  "r": [
+   [
+    "not-found",
+    "404 Page"
+   ],
+   [
+    "simple-navbar",
+    "Simple Navbar"
+   ],
+   [
+    "slim-footer",
+    "Slim Footer"
+   ]
+  ]
+ },
+ "float-field": {
+  "n": "FloatField",
+  "p": [
+   [
+    "label",
+    "Text",
+    "Name of the field.",
+    "Work email"
+   ],
+   [
+    "value",
+    "Text",
+    "Text that is already filled in.",
+    ""
+   ],
+   [
+    "kind",
+    "text, email, url",
+    "What people type. It decides what counts as right.",
+    "email"
+   ],
+   [
+    "error",
+    "Text",
+    "Shown when the text does not look right.",
+    "That does not look like an email yet"
+   ],
+   [
+    "good",
+    "Text",
+    "Shown when it does.",
+    "Looks right"
+   ]
+  ],
+  "u": "import { FloatField } from \"@/components/ui/float-field\"\n\n<FloatField\n  label=\"Work email\"\n  kind=\"email\"\n  error=\"That does not look like an email yet\"\n/>",
+  "a": "The label belongs to the field and the error is read out when it appears.",
+  "v": "Skip it when people need an example of what to type. Use a line of help above the field.",
+  "l": [],
+  "r": [
+   [
+    "sign-in-form",
+    "Sign In Form"
+   ],
+   [
+    "status-button",
+    "Status Button"
+   ],
+   [
+    "countdown",
+    "Countdown"
+   ]
+  ]
+ },
+ "product-card": {
+  "n": "ProductCard",
+  "p": [
+   [
+    "name",
+    "Text",
+    "Name of the product.",
+    "Low lamp"
+   ],
+   [
+    "note",
+    "Text",
+    "Short line under it.",
+    "Powder-coated steel"
+   ],
+   [
+    "price",
+    "Text",
+    "Price with its currency.",
+    "$148"
+   ],
+   [
+    "tag",
+    "Text",
+    "Small label on the picture. Empty hides it.",
+    "New"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the button.",
+    "Add to bag"
+   ],
+   [
+    "done",
+    "Text",
+    "Text after it is added.",
+    "In your bag"
+   ],
+   [
+    "image",
+    "Text",
+    "Address of your own picture. It replaces the drawn scene.",
+    ""
+   ],
+   [
+    "scene",
+    "Text",
+    "Which scene is drawn behind it, if there is no picture.",
+    "object"
+   ],
+   [
+    "seed",
+    "Number",
+    "Any number. Changes the drawing.",
+    "1"
+   ]
+  ],
+  "u": "import { ProductCard } from \"@/components/ui/product-card\"\n\n<ProductCard\n  name=\"Low lamp\"\n  price=\"$148\"\n  image=\"/lamp.jpg\"\n/>",
+  "a": "The button can be reached with the keyboard, also before you hover.",
+  "v": "Skip it when people must choose a size first. Send them to the product page.",
+  "l": [],
+  "r": [
+   [
+    "price-card",
+    "Price Card"
+   ],
+   [
+    "foil-card",
+    "Foil Card"
+   ],
+   [
+    "float-field",
+    "Float Field"
+   ]
+  ]
+ },
+ "bar-chart": {
+  "n": "BarChart",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the chart.",
+    "Notes per day"
+   ],
+   [
+    "labels",
+    "Text",
+    "Names under the bars, with commas between them.",
+    "Mon, Tue, Wed, Thu, Fri, Sat, Sun"
+   ],
+   [
+    "data",
+    "Text",
+    "One number for each name.",
+    "46, 58, 39, 72, 64, 88, 51"
+   ],
+   [
+    "unit",
+    "Text",
+    "Word after the numbers.",
+    "notes"
+   ],
+   [
+    "tall",
+    "Number",
+    "Height of the chart in pixels.",
+    "240"
+   ]
+  ],
+  "u": "import { BarChart } from \"@/components/ui/bar-chart\"\n\n<BarChart\n  title=\"Notes per day\"\n  labels=\"Mon, Tue, Wed\"\n  data=\"46, 58, 39\"\n  unit=\"notes\"\n/>",
+  "a": "The numbers are also given as text, so the chart can be read out.",
+  "v": "Skip it for more than about fifteen bars. A line is easier to follow.",
+  "l": [],
+  "r": [
+   [
+    "target-bars",
+    "Target Bars"
+   ],
+   [
+    "radar-chart",
+    "Radar Chart"
+   ],
+   [
+    "project-dashboard",
+    "Project Dashboard"
+   ]
+  ]
+ },
+ "target-bars": {
+  "n": "TargetBars",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the bars.",
+    "This quarter"
+   ],
+   [
+    "items",
+    "List",
+    "One row for each goal: name, value, goal and maximum.",
+    "4 rows"
+   ]
+  ],
+  "u": "import { TargetBars } from \"@/components/ui/target-bars\"\n\n<TargetBars\n  title=\"This quarter\"\n  items={[\n    { name: \"New sites\", value: 46, goal: 50, max: 70 },\n    { name: \"Notes read\", value: 91, goal: 85, max: 100 },\n  ]}\n/>",
+  "a": "Every row also says its value and goal in words.",
+  "v": "Skip it when there is no goal to compare with.",
+  "l": [],
+  "r": [
+   [
+    "bar-chart",
+    "Bar Chart"
+   ],
+   [
+    "progress-line",
+    "Progress Line"
+   ],
+   [
+    "project-dashboard",
+    "Project Dashboard"
+   ]
+  ]
+ },
+ "radar-chart": {
+  "n": "RadarChart",
+  "p": [
+   [
+    "title",
+    "Text",
+    "Heading above the chart.",
+    "Strengths by team"
+   ],
+   [
+    "axes",
+    "Text",
+    "Names around the edge, with commas between them.",
+    "Speed, Care, Notes, Rest, Swaps, Training"
+   ],
+   [
+    "items",
+    "List",
+    "One row for each shape: name and its numbers from 0 to 100.",
+    "2 rows"
+   ]
+  ],
+  "u": "import { RadarChart } from \"@/components/ui/radar-chart\"\n\n<RadarChart\n  axes=\"Speed, Care, Notes, Rest\"\n  items={[\n    { name: \"Harbor\", data: \"82, 64, 90, 48\" },\n    { name: \"Mill Road\", data: \"58, 88, 62, 79\" },\n  ]}\n/>",
+  "a": "The values are also given as text, so the chart can be read out.",
+  "v": "Skip it for more than two shapes. They cover each other.",
+  "l": [],
+  "r": [
+   [
+    "bar-chart",
+    "Bar Chart"
+   ],
+   [
+    "target-bars",
+    "Target Bars"
+   ],
+   [
+    "fact-table",
+    "Fact Table"
+   ]
+  ]
+ },
+ "project-dashboard": {
+  "n": "ProjectDashboard",
+  "p": [
+   [
+    "brand",
+    "Text",
+    "Name in the side bar.",
+    "Halfpast"
+   ],
+   [
+    "title",
+    "Text",
+    "Heading of the screen.",
+    "Spring release"
+   ],
+   [
+    "action",
+    "Text",
+    "Text of the yellow button.",
+    "New task"
+   ],
+   [
+    "weeks",
+    "Number",
+    "How many weeks the timeline shows.",
+    "14"
+   ],
+   [
+    "today",
+    "Number",
+    "Where the line for today sits, in weeks.",
+    "6.4"
+   ]
+  ],
+  "u": "import { ProjectDashboard } from \"@/components/ui/project-dashboard\"\n\n<ProjectDashboard\n  title=\"Spring release\"\n  weeks={14}\n  today={6.4}\n/>",
+  "a": "The menu and the tasks work with the keyboard.",
+  "v": "Skip it inside a narrow column. It needs a whole page.",
+  "l": [],
+  "r": [
+   [
+    "bar-chart",
+    "Bar Chart"
+   ],
+   [
+    "target-bars",
+    "Target Bars"
+   ],
+   [
+    "radar-chart",
+    "Radar Chart"
+   ]
+  ]
+ },
+ "coming-soon": {
+  "n": "ComingSoonScreen",
+  "p": [
+   [
+    "Countdown",
+    "Block",
+    "Change its words and settings on the block itself.",
+    ""
+   ]
+  ],
+  "u": "import ComingSoonScreen from \"@/components/coming-soon\"\n\n<ComingSoonScreen />",
+  "a": "The email box has a label and the thank-you line is read out.",
+  "v": "Skip it when there is already something people can use.",
+  "l": [],
+  "r": [
+   [
+    "countdown",
+    "Countdown"
+   ],
+   [
+    "not-found",
+    "404 Page"
+   ],
+   [
+    "eclipse-hero",
+    "Eclipse Hero"
+   ]
+  ]
+ },
+ "not-found": {
+  "n": "NotFoundScreen",
+  "p": [
+   [
+    "Simple Navbar",
+    "Block",
+    "Change its words and settings on the block itself.",
+    ""
+   ],
+   [
+    "Lost Page",
+    "Block",
+    "Change its words and settings on the block itself.",
+    ""
+   ],
+   [
+    "Slim Footer",
+    "Block",
+    "Change its words and settings on the block itself.",
+    ""
+   ]
+  ],
+  "u": "import NotFoundScreen from \"@/components/not-found\"\n\n<NotFoundScreen />",
+  "a": "It has a real heading, a navigation and a footer to jump between.",
+  "v": "Skip it inside an app. A short message in place is faster to get past.",
+  "l": [],
+  "r": [
+   [
+    "lost-page",
+    "Lost Page"
+   ],
+   [
+    "simple-navbar",
+    "Simple Navbar"
+   ],
+   [
+    "slim-footer",
+    "Slim Footer"
+   ]
+  ]
  }
 }

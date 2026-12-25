@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-card",
+  "title": "Product Card",
+  "description": "The bag button slides up on hover and ticks when added.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/kit.json",
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/base.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/ui/product-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { c, type, between, num, button } from \"@/registry/3am/lib/kit\"\nimport { Ico, Tag, Pic, curve } from \"@/registry/3am/lib/base\"\n\nconst t18: React.CSSProperties = { fontSize: 18, lineHeight: \"24px\", letterSpacing: \"-0.01em\" }\n\nexport interface ProductCardProps {\n  /** Name. */\n  name?: string\n  /** Note. */\n  note?: string\n  /** Price. */\n  price?: string\n  /** Tag. */\n  tag?: string\n  /** Action. */\n  action?: string\n  /** Done. */\n  done?: string\n  /** Image. */\n  image?: string\n  /** Scene. */\n  scene?: string\n  /** Seed. */\n  seed?: number\n  /** Extra styles for the outer box. */\n  style?: React.CSSProperties\n}\n\n/**\n * The bag button slides up on hover and ticks when added.\n *\n * @example\n * <ProductCard />\n */\nexport function ProductCard({\n  name = \"Low lamp\",\n  note = \"Powder-coated steel\",\n  price = \"$148\",\n  tag = \"New\",\n  action = \"Add to bag\",\n  done = \"In your bag\",\n  image = \"\",\n  scene = \"object\",\n  seed = 1,\n  style,\n}: ProductCardProps) {\n  const [on, setOn] = React.useState(false),\n    [hot, setHot] = React.useState(false),\n    [touch, setTouch] = React.useState(false),\n    show = hot || on || touch\n  React.useEffect(() => setTouch(window.matchMedia(\"(hover: none)\").matches), [])\n  return (\n    <div\n      data-art=\"\"\n      onPointerEnter={() => setHot(true)}\n      onPointerLeave={() => setHot(false)}\n      style={{ ...style, ...type, color: c.text, width: \"100%\" }}\n    >\n      <Pic image={image} alt={name} scene={scene} seed={seed} px={2.5} ratio=\"4 / 5\">\n        <div style={{ position: \"absolute\", left: 12, top: 12 }}>\n          {tag && (\n            <Tag tone=\"hot\" style={{ background: c.wash }}>\n              {tag}\n            </Tag>\n          )}\n        </div>\n        <div style={{ position: \"absolute\", left: 12, right: 12, bottom: 12 }}>\n          <button\n            type=\"button\"\n            className=\"kit-btn\"\n            aria-pressed={on}\n            onFocus={() => setHot(true)}\n            onBlur={() => setHot(false)}\n            onClick={() => setOn(!on)}\n            style={{\n              ...button(\"main\"),\n              width: \"100%\",\n              height: 44,\n              background: on ? c.wash : c.arc,\n              color: on ? c.arc : c.ink,\n              transform: show ? \"none\" : \"translateY(12px)\",\n              opacity: show ? 1 : 0,\n              transition: \"transform .4s \" + curve + \", opacity .25s, background-color .25s\",\n            }}\n          >\n            <Ico name={on ? \"check\" : \"bag\"} size={14} />\n            {on ? done : action}\n          </button>\n        </div>\n      </Pic>\n      <div style={{ ...between, alignItems: \"flex-start\", padding: \"14px 0 0\" }}>\n        <span>\n          <span style={{ ...t18, display: \"block\" }}>{name}</span>\n          <span style={{ color: c.dim }}>{note}</span>\n        </span>\n        <span style={{ ...t18, ...num }}>{price}</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

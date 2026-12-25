@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "coming-soon",
+  "title": "Coming Soon Page",
+  "description": "A finished launch page with a countdown and one email box.",
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/justmehul88/3am-kit/main/r/countdown.json"
+  ],
+  "files": [
+    {
+      "path": "registry/3am/pages/coming-soon.tsx",
+      "content": "import { Countdown } from \"@/registry/3am/ui/countdown\"\n\n/** Coming soon. Every word can be changed here. */\nexport default function ComingSoonScreen() {\n  return (\n    <main style={{ background: \"var(--kit-page, #141412)\" }}>\n      <Countdown />\n    </main>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
