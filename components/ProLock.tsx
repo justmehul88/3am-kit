@@ -41,7 +41,7 @@ function Popup({ p, close }: { p: Props; close: () => void }) {
                 <button type="button" className="pl-x" aria-label="Close" onClick={close} style={{ appearance: "none", position: "absolute", right: 8, top: 8, width: 40, height: 40, display: "grid", placeItems: "center", background: "transparent", border: 0, color: dim, cursor: "pointer" }}><svg aria-hidden width={16} height={16} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.4}><path d="M3 3l10 10M13 3L3 13" /></svg></button>
                 <div style={{ width: 44, height: 44, background: arc, color: "#141412", display: "grid", placeItems: "center", marginBottom: 16 }}><Lock /></div>
                 <h2 id="pl-title" style={{ margin: "0 0 8px", fontWeight: 500, fontSize: 20, lineHeight: "26px", letterSpacing: "-0.02em", color: text }}>{p.name} is a Pro component</h2>
-                <p style={{ margin: "0 0 16px", color: soft }}>Get all 110 components for Framer and React, a private GitHub repo, and every new part we add.</p>
+                <p style={{ margin: "0 0 16px", color: soft }}>Get all 322 pieces for Framer and React, from buttons to full pages, in a private GitHub repo. Every new part is included.</p>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 18 }}><span style={{ fontSize: 28, lineHeight: "32px", fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{p.price}</span><span style={{ fontFamily: MONO, fontSize: 12, letterSpacing: ".06em", textTransform: "uppercase", color: dim }}>Paid once</span></div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <a className="pl-btn pl-main" href={p.buyUrl} target="_blank" rel="noopener noreferrer">Buy for {p.price}</a>
@@ -98,7 +98,7 @@ export default function ProLock(props: Props) {
                     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
                         <a className="pl-btn pl-main" href={buyUrl} target="_blank" rel="noopener noreferrer">Unlock for {price}</a>
                         <a className="pl-btn pl-ghost" href={props.proUrl}>See what is in Pro</a>
-                        <span style={{ fontFamily: MONO, fontSize: 12, letterSpacing: ".06em", textTransform: "uppercase", color: dim }}>Paid once, all 110</span>
+                        <span style={{ fontFamily: MONO, fontSize: 12, letterSpacing: ".06em", textTransform: "uppercase", color: dim }}>Paid once, all 322</span>
                     </div>
                 </div>
             )}

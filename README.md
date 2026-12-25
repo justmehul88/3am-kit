@@ -2,7 +2,9 @@
 
 Free dark interface components for Framer and React. MIT licensed.
 
-This repo has the 72 free components. There is also a paid set, **3AM Kit Pro**, with 38 more components that are not in this repo. See [what is in Pro](https://3amkit.framer.website/pricing).
+[Website](https://3amkit.framer.website) · [All components](https://3amkit.framer.website/components) · [Pro](https://3amkit.framer.website/pricing)
+
+This repo has the 72 free components. There is also a paid set, **3AM Kit Pro**, with 250 more pieces that are not in this repo: components, sections, charts, dashboards and full pages. See [what is in Pro](#3am-kit-pro).
 
 63 of the free components are Framer code components. Their source is in [`components/`](components). Copy a file into a Framer code file and it works.
 
@@ -174,7 +176,26 @@ Buttons lighten under the pointer in 240 ms and shrink to 97% while pressed (80 
 
 ## 3AM Kit Pro
 
-Pro adds 38 more components: scroll stories, AI parts, physics, 3D models, shader backgrounds, a task board, a calendar and more. You get a private repo with all 110 components, Framer and React, and every part added later. It costs $99, paid once. Details and previews are on the [pricing page](https://3amkit.framer.website/pricing).
+Pro is for building a whole website, not only single parts. It has everything in this repo plus 250 more pieces in the same style.
+
+![Four landing and shop pages, a magazine page and three dashboards from 3AM Kit Pro](brand/pro-pages.jpg)
+
+| In Pro only | How many |
+| --- | --- |
+| Components with motion, 3D and AI looks | 38 |
+| Forms and app basics | 47 |
+| Cards | 24 |
+| Website sections: heroes, navbars, footers, pricing, reviews and more | 50 |
+| Page blocks: checkout, cart, article, job list and more | 14 |
+| Layouts | 7 |
+| Tables | 12 |
+| Charts | 18 |
+| Dashboards | 10 |
+| Full pages | 30 |
+
+![Twelve parts from 3AM Kit Pro: a hero, charts, cards, a table and a color picker](brand/pro-parts.jpg)
+
+You get a private GitHub repo with the Framer and React files for all 322 pieces, and every part added later. It costs $99, paid once. Previews and the buy button are on the [Pro page](https://3amkit.framer.website/pricing). The names, prices and numbers in the previews are samples.
 
 ## License
 
