@@ -273,7 +273,7 @@ const CSS = `.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax
 .pg-clip{background:${surface}}
 .pg-clip img,.pg-clip video{object-fit:contain;object-position:50% 50%}
 .pg-tall img{transition:object-position 1.2s cubic-bezier(.3,0,.2,1)}
-.pg-veil{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(20,20,18,.22) 0 8px,rgba(20,20,18,.42) 8px 16px);transition:opacity .3s}
+.pg-veil{position:absolute;inset:0;display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(20,20,18,.14) 0 8px,rgba(20,20,18,.32) 8px 16px);transition:opacity .3s}
 .pg-key{width:44px;height:44px;display:grid;place-items:center;background:rgba(20,20,18,.86);border:1px solid ${arc};color:${arc};transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .pg-link{color:${text};text-decoration:none;border-bottom:1px solid ${strong};font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 0;transition:color .2s,border-color .2s}
 .pg-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;box-sizing:border-box;background:transparent;border:1px solid ${strong};color:${text};text-decoration:none;font-family:${MONO};font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:filter .2s,border-color .2s,transform .12s}
@@ -300,7 +300,7 @@ function Pic({ r, p, live }: { r: Row; p: Props; live: boolean }) {
             <img src={clip ? p.clips + r.slug + ".jpg" : p.base + r.slug + ".webp"} alt="" loading="lazy" decoding="async" draggable={false} />
             {clip && live && on && <video src={p.clips + r.slug + ".mp4"} autoPlay muted loop playsInline aria-hidden />}
             {!free && <span className="pg-veil" aria-hidden><span className="pg-key"><Lock /></span></span>}
-            <span style={{ position: "absolute", left: 8, bottom: 8, fontFamily: MONO, fontSize: 11, lineHeight: "16px", letterSpacing: ".06em", textTransform: "uppercase", color: free ? "#141412" : soft, background: free ? arc : page, border: "1px solid " + (free ? arc : line), padding: "1px 6px" }}>{free ? "Free" : "Pro"}</span>
+            <span style={{ position: "absolute", right: 8, bottom: 8, fontFamily: MONO, fontSize: 11, lineHeight: "16px", letterSpacing: ".06em", textTransform: "uppercase", color: free ? "#141412" : soft, background: free ? arc : page, border: "1px solid " + (free ? arc : line), padding: "1px 6px" }}>{free ? "Free" : "Pro"}</span>
         </div>
     )
 }
