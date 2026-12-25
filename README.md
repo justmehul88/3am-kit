@@ -37,7 +37,7 @@ The colors come from Framer color styles named `Page`, `Surface`, `Raised`, `Con
 | `Fx.tsx` | Scramble Label, Typed Line |
 | `Timeline.tsx` | Split Headline, Filter Grid, Route Line, Morph Icon, Magnet Button, Dial Knob |
 | `Space.tsx` | Night Globe, Shape Shift, Hour City, Solid Mark, Dither Sky, Flip Clock |
-| `DetailsBlock.tsx`, `KitSearch.tsx`, `ProLock.tsx`, `SiteFx.tsx` | Parts of the demo website (not components) |
+| `DetailsBlock.tsx`, `KitSearch.tsx`, `ProGallery.tsx`, `ProLock.tsx`, `SiteFx.tsx` | Parts of the demo website (not components) |
 
 Nine components are normal Framer layers, not code, so they are not in this repo: Button, Toggle Row, Segmented Control, Question, Approval Card, Prompt Field, Upload Queue, Day Strip and Price Card. They exist only in the 3AM Kit website file, which is not for sale yet (a template is planned). Their React versions are in this repo.
 
